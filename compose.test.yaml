@@ -1,0 +1,28 @@
+services:
+  tests:
+    build: .
+    command: ["python", "-m", "opac_proc.manage", "test"]
+    environment:
+      OPAC_PROC_MONGODB_HOST: mongo
+      OPAC_MONGODB_HOST: mongo
+      OPAC_PROC_LOG_MONGODB_HOST: mongo
+      OPAC_PROC_REDIS_HOST: redis
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  mongo:
+    image: mongo:8.0
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20

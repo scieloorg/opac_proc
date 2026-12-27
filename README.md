@@ -84,3 +84,25 @@ docker-compose up
 ```
 
 **OBS**: sempre vai recuparar a imagem de: ``scieloorg/opac_proc``, para rodar com a instância local, troque: ``image: scieloorg/opac_proc`` por: ``build: .``
+
+### Runtime e testes
+
+O build usa Python 3.11, Flask 3.1.3 e MongoDB 8. As dependências da
+aplicação estão em `requirements.txt`; o Dockerfile instala o cliente SSM
+legado separadamente e prepara os adaptadores de compatibilidade no build.
+O runtime final não inclui shell nem pip. A compilação requer acesso aos
+repositórios de imagens, ao PyPI, ao GitHub e ao snapshot Debian.
+
+Para executar a suíte com bancos descartáveis, sem portas publicadas,
+a partir da raiz do projeto:
+
+```sh
+docker compose -p opac-tests -f compose.test.yaml up --build --abort-on-container-exit --exit-code-from tests
+docker compose -p opac-tests -f compose.test.yaml down -v
+```
+
+As variáveis `OPAC_PROC_MONGODB_URI`, `OPAC_PROC_LOG_MONGODB_URI` e
+`OPAC_MONGODB_URI` aceitam URIs completas. Em uma implantação, injete
+as credenciais e a chave de sessão fora do repositório. O modo padrão do
+agendador mantém a inicialização anterior; `OPAC_PROC_SCHEDULER_MODE=catalog`
+somente valida os dois agendamentos de catálogo previamente criados.
