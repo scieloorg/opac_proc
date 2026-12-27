@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Processar scilista{% endblock %}
+{% block content %}
+<h1>Processar scilista</h1>
+<p>Extrair, transformar e carregar os itens da lista configurada para esta coleção.</p>
+{% if job %}
+<h2>Última execução</h2>
+<dl>
+  <dt>Lote</dt><dd>{{ job.id }}</dd>
+  <dt>Operador</dt><dd>{{ job.meta.operator }}</dd>
+  <dt>Estado</dt><dd>{{ {'queued':'Na fila','started':'Em execução','finished':'Concluído','failed':'Falhou','stopped':'Interrompido','canceled':'Cancelado'}.get(status, status) }}</dd>
+  <dt>Etapa</dt><dd>{{ {'prepare':'Preparação','extract':'Extração','transform':'Transformação','load':'Carga'}.get(job.meta.stage) }}</dd>
+  {% if job.meta.total %}<dt>Progresso da etapa</dt><dd>{{ job.meta.completed }} / {{ job.meta.total }} itens</dd>{% endif %}
+  {% if job.meta.item %}<dt>Último item iniciado</dt><dd>{{ job.meta.item }}</dd>{% endif %}
+</dl>
+{% endif %}
+<p><a href="{{ url_for('scilista.index') }}">Atualizar andamento</a></p>
+<form method="post" action="{{ url_for('scilista.start') }}">
+  {{ form.hidden_tag() }}
+  <button class="btn btn-primary" type="submit" {% if active %}disabled{% endif %}>Processar scilista</button>
+</form>
+{% endblock %}

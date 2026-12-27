@@ -66,6 +66,8 @@ def register_extensions(app):
 
 
 def regiter_bluprints(app):
+    from .scilista import panel
+    app.register_blueprint(panel)
     from .accounts import accounts
     app.register_blueprint(accounts)
     app.register_blueprint(rq_scheduler_dashboard.blueprint, url_prefix='/scheduler')

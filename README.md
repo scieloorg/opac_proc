@@ -106,3 +106,5 @@ As variáveis `OPAC_PROC_MONGODB_URI`, `OPAC_PROC_LOG_MONGODB_URI` e
 as credenciais e a chave de sessão fora do repositório. O modo padrão do
 agendador mantém a inicialização anterior; `OPAC_PROC_SCHEDULER_MODE=catalog`
 somente valida os dois agendamentos de catálogo previamente criados.
+
+Fluxo opcional pelo painel: [Processar scilista](docs/scilista.md).

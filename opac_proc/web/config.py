@@ -287,3 +287,10 @@ CONSUMER_LOAD_CRON_STRING = os.environ.get(
 CONSUMER_BLOGS_CRON_STRING = os.environ.get(
     'OPAC_CONSUMER_BLOGS_CRON_STRING', '0,30 * * * *'
 )
+
+# Operator IDs are immutable account identifiers, not user-supplied email addresses.
+SCILISTA_ENABLED = os.environ.get('OPAC_PROC_SCILISTA_ENABLED', '').lower() == 'true'
+SCILISTA_OPERATORS = set(os.environ.get('OPAC_PROC_SCILISTA_OPERATORS', '').split())
+SCILISTA_FILE = os.environ.get('OPAC_PROC_SCILISTA_FILE', '')
+if SCILISTA_ENABLED and len(os.environ.get('OPAC_PROC_SECRET_KEY', '')) < 32:
+    raise ValueError('Configure a strong session key before enabling the scilista panel')
