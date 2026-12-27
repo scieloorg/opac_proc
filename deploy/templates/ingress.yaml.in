@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "${POLICY_NAME}"
+  namespace: "${NAMESPACE}"
+spec:
+  podSelector:
+    matchLabels:
+      "${LABEL_KEY}": "${LABEL_VALUE}"
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - ipBlock: {cidr: "${SOURCE_CIDR}"}
+      ports:
+        - {protocol: TCP, port: ${TARGET_PORT}}
