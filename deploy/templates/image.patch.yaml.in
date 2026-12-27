@@ -1,0 +1,9 @@
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: "${INIT_CONTAINER}"
+          image: "${IMAGE_REF}"
+      containers:
+        - name: "${APP_CONTAINER}"
+          image: "${IMAGE_REF}"
