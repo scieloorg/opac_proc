@@ -15,6 +15,8 @@
       {% if current_user.is_authenticated %}
         <ul class="nav navbar-nav">
 
+          {% if can_process_scilista() %}<li><a href="{{ url_for('scilista.index') }}">Scilista</a></li>{% endif %}
+
           {# IDENTIFIERS #}
           <li class="dropdown {% if request.path.startswith('/sync_ids/') %} active {% endif %}">
             <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
