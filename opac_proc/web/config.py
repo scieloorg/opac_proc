@@ -2,8 +2,43 @@
 
 import os
 import datetime
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def mongodb_settings(prefix, default_name, default_host='localhost'):
+    """Build MongoEngine settings with URI support and legacy fallbacks."""
+    name = os.environ.get('%s_NAME' % prefix, default_name)
+    uri = os.environ.get('%s_URI' % prefix)
+    user = os.environ.get('%s_USER' % prefix) or os.environ.get('MONGODB_RS_USER')
+    password = (
+        os.environ.get('%s_PASS' % prefix)
+        or os.environ.get('%s_PASSWORD' % prefix)
+        or os.environ.get('MONGODB_RS_PASSWORD')
+    )
+
+    settings = {'db': name}
+    if uri:
+        settings['host'] = uri
+        # PyMongo's logger and MongoEngine must use the same database.
+        parsed_uri = urlsplit(uri)
+        uri_path = parsed_uri.path.lstrip('/')
+        if uri_path:
+            settings['db'] = unquote(uri_path)
+        # Flask-MongoEngine otherwise overrides a legacy UUID format with standard.
+        for key, value in parse_qsl(parsed_uri.query):
+            if key.lower() == 'uuidrepresentation':
+                settings['uuidRepresentation'] = value
+    else:
+        settings.update({
+            'host': os.environ.get('%s_HOST' % prefix, default_host),
+            'port': int(os.environ.get('%s_PORT' % prefix, 27017)),
+        })
+
+    if user and password and not (uri and parsed_uri.username):
+        settings.update({'username': user, 'password': password})
+    return settings
 
 # log level
 OPAC_PROC_LOG_LEVEL = os.environ.get('OPAC_PROC_LOG_LEVEL', 'INFO')
@@ -62,55 +97,30 @@ DEBUG_TB_INTERCEPT_REDIRECTS = False
 OPAC_PROC_COLLECTION = os.environ.get('OPAC_PROC_COLLECTION', 'spa')
 
 # CONEXÃO MONGO OPAC PROC --------------------------------------------
-MONGODB_NAME = os.environ.get('OPAC_PROC_MONGODB_NAME', 'opac_proc')
+MONGODB_SETTINGS = mongodb_settings('OPAC_PROC_MONGODB', 'opac_proc')
+MONGODB_NAME = MONGODB_SETTINGS['db']
 MONGODB_HOST = os.environ.get('OPAC_PROC_MONGODB_HOST', 'localhost')
 MONGODB_PORT = os.environ.get('OPAC_PROC_MONGODB_PORT', 27017)
-MONGODB_USER = os.environ.get('OPAC_PROC_MONGODB_USER', None)
-MONGODB_PASS = os.environ.get('OPAC_PROC_MONGODB_PASS', None)
-
-MONGODB_SETTINGS = {
-    'db': MONGODB_NAME,
-    'host': MONGODB_HOST,
-    'port': int(MONGODB_PORT),
-}
-
-if MONGODB_USER and MONGODB_PASS:
-    MONGODB_SETTINGS['username'] = MONGODB_USER
-    MONGODB_SETTINGS['password'] = MONGODB_PASS
+MONGODB_USER = MONGODB_SETTINGS.get('username')
+MONGODB_PASS = MONGODB_SETTINGS.get('password')
 
 # CONEXÃO MONGO OPAC WEB APP -----------------------------------------
-OPAC_MONGODB_NAME = os.environ.get('OPAC_MONGODB_NAME', 'opac')
+OPAC_MONGODB_SETTINGS = mongodb_settings('OPAC_MONGODB', 'opac')
+OPAC_MONGODB_NAME = OPAC_MONGODB_SETTINGS['db']
 OPAC_MONGODB_HOST = os.environ.get('OPAC_MONGODB_HOST', 'localhost')
 OPAC_MONGODB_PORT = os.environ.get('OPAC_MONGODB_PORT', 27017)
-OPAC_MONGODB_USER = os.environ.get('OPAC_MONGODB_USER', None)
-OPAC_MONGODB_PASS = os.environ.get('OPAC_MONGODB_PASS', None)
-
-OPAC_MONGODB_SETTINGS = {
-    'db': OPAC_MONGODB_NAME,
-    'host': OPAC_MONGODB_HOST,
-    'port': int(OPAC_MONGODB_PORT),
-}
-
-if OPAC_MONGODB_USER and OPAC_MONGODB_PASS:
-    OPAC_MONGODB_SETTINGS['username'] = OPAC_MONGODB_USER
-    OPAC_MONGODB_SETTINGS['password'] = OPAC_MONGODB_PASS
+OPAC_MONGODB_USER = OPAC_MONGODB_SETTINGS.get('username')
+OPAC_MONGODB_PASS = OPAC_MONGODB_SETTINGS.get('password')
 
 # CONEXÃO MONGO OPAC PROC LOGS ---------------------------------------
-OPAC_PROC_LOG_MONGODB_NAME = os.environ.get('OPAC_PROC_LOG_MONGODB_NAME', 'opac_proc_logs')
+OPAC_PROC_LOG_MONGODB_SETTINGS = mongodb_settings(
+    'OPAC_PROC_LOG_MONGODB', 'opac_proc_logs'
+)
+OPAC_PROC_LOG_MONGODB_NAME = OPAC_PROC_LOG_MONGODB_SETTINGS['db']
 OPAC_PROC_LOG_MONGODB_HOST = os.environ.get('OPAC_PROC_LOG_MONGODB_HOST', 'localhost')
 OPAC_PROC_LOG_MONGODB_PORT = os.environ.get('OPAC_PROC_LOG_MONGODB_PORT', 27017)
-OPAC_PROC_LOG_MONGODB_USER = os.environ.get('OPAC_PROC_LOG_MONGODB_USER', None)
-OPAC_PROC_LOG_MONGODB_PASS = os.environ.get('OPAC_PROC_LOG_MONGODB_PASS', None)
-
-OPAC_PROC_LOG_MONGODB_SETTINGS = {
-    'db': OPAC_PROC_LOG_MONGODB_NAME,
-    'host': OPAC_PROC_LOG_MONGODB_HOST,
-    'port': int(OPAC_PROC_LOG_MONGODB_PORT),
-}
-
-if OPAC_PROC_LOG_MONGODB_USER and OPAC_PROC_LOG_MONGODB_PASS:
-    OPAC_PROC_LOG_MONGODB_SETTINGS['username'] = OPAC_PROC_LOG_MONGODB_USER
-    OPAC_PROC_LOG_MONGODB_SETTINGS['password'] = OPAC_PROC_LOG_MONGODB_PASS
+OPAC_PROC_LOG_MONGODB_USER = OPAC_PROC_LOG_MONGODB_SETTINGS.get('username')
+OPAC_PROC_LOG_MONGODB_PASS = OPAC_PROC_LOG_MONGODB_SETTINGS.get('password')
 
 # REDIS CONNECTION ---------------------------------------------
 REDIS_HOST = os.environ.get('OPAC_PROC_REDIS_HOST', 'localhost')
@@ -122,6 +132,14 @@ REDIS_SETTINGS = {
     'port': REDIS_PORT,
     'password': REDIS_PASSWORD,
 }
+
+if REDIS_PASSWORD:
+    REDIS_URL = 'redis://:%s@%s:%s/0' % (
+        REDIS_PASSWORD, REDIS_HOST, REDIS_PORT
+    )
+else:
+    REDIS_URL = 'redis://%s:%s/0' % (REDIS_HOST, REDIS_PORT)
+RQ_DASHBOARD_REDIS_URL = [REDIS_URL]
 
 QUEUES = [
     'qex_collections',

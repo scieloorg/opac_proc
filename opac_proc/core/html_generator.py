@@ -42,7 +42,7 @@ def generate_htmls(xml, css=None, print_css=None, js=None):
                     trans_result,
                     pretty_print=True,
                     encoding='utf-8', method='html',
-                    doctype=u"<!DOCTYPE html>")
+                    doctype="<!DOCTYPE html>")
 
             except Exception as e:
                 errors.append(

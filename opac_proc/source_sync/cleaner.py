@@ -58,31 +58,31 @@ MODEL_CLASS_BY_STAGE = {
 
 def delete_identifiers(model_name):
     """função que remove documentos (modelos Identifiers*) para o modelo: `model_name`"""
-    if model_name not in ID_MODEL_CLASS.keys():
-        raise ValueError(u'parametro: model_name: %s não é válido!' % model_name)
+    if model_name not in list(ID_MODEL_CLASS.keys()):
+        raise ValueError('parametro: model_name: %s não é válido!' % model_name)
     get_db_connection()
     model_class = ID_MODEL_CLASS[model_name]
     objects = model_class.objects()
-    logger.info(u"Removendo: %s objetos do modelo: %s" % (objects.count(), model_name))
+    logger.info("Removendo: %s objetos do modelo: %s" % (objects.count(), model_name))
     objects.delete()
-    logger.info(u"Objetos removidos com sucesso!")
+    logger.info("Objetos removidos com sucesso!")
 
 
 def delete_etl_models(stage, model_name):
     """função que remove documentos (modelos ETL) para o modelo: `model_name`"""
 
     if stage not in STAGE_LIST:
-        raise ValueError(u'parametro: stage: %s não é válido!' % stage)
+        raise ValueError('parametro: stage: %s não é válido!' % stage)
 
-    if model_name not in MODEL_CLASS_BY_STAGE[stage].keys():
-        raise ValueError(u'parametro: model_name: %s não é válido!' % model_name)
+    if model_name not in list(MODEL_CLASS_BY_STAGE[stage].keys()):
+        raise ValueError('parametro: model_name: %s não é válido!' % model_name)
 
     get_db_connection()
     model_class = MODEL_CLASS_BY_STAGE[stage][model_name]
     objects = model_class.objects.all()
-    logger.info(u"Removendo: %s objetos do modelo: %s" % (objects.count(), model_name))
+    logger.info("Removendo: %s objetos do modelo: %s" % (objects.count(), model_name))
     objects.delete()
-    logger.info(u"Objetos removidos com sucesso!")
+    logger.info("Objetos removidos com sucesso!")
 
 
 def task_clean_id_models(model_name='all'):
@@ -93,16 +93,16 @@ def task_clean_id_models(model_name='all'):
     """
     r_queues = RQueues()
     if model_name == 'all':
-        model_name_list = ID_MODEL_CLASS.keys()
+        model_name_list = list(ID_MODEL_CLASS.keys())
     else:
         model_name_list = [model_name]
 
     for model_name_ in model_name_list:
-        msg = u'Enfilerando task para remover o id model, modelo: %s' % model_name_
+        msg = 'Enfilerando task para remover o id model, modelo: %s' % model_name_
         logger.info(msg)
         create_sync_event_record('sync_ids', model_name_, 'delete_identifiers', msg)
         r_queues.enqueue('sync_ids', model_name_, delete_identifiers, model_name_)
-        msg = u'Fim: Enfilerando task para remover o id model, modelo: %s' % model_name_
+        msg = 'Fim: Enfilerando task para remover o id model, modelo: %s' % model_name_
         logger.info(msg)
         create_sync_event_record('sync_ids', model_name_, 'delete_identifiers', msg)
 
@@ -120,18 +120,18 @@ def task_clean_etl_models_by_stage(stage='all', model_name='all'):
         stages_list = [stage, ]
 
     if model_name == 'all':
-        model_name_list = ID_MODEL_CLASS.keys()
+        model_name_list = list(ID_MODEL_CLASS.keys())
     else:
         model_name_list = [model_name]
 
     for model_name_ in model_name_list:
         for stage_ in stages_list:
-            msg = u'Enfilerando task para remover o modelo: %s da stage: %s' % (model_name_, stage_)
+            msg = 'Enfilerando task para remover o modelo: %s da stage: %s' % (model_name_, stage_)
             logger.info(msg)
             create_sync_event_record('sync_ids', model_name_, 'delete_identifiers', msg)
 
             r_queues.enqueue('sync_ids', model_name_, delete_etl_models, stage_, model_name_)
 
-            msg = u'Fim: Enfilerando task para remover o modelo: %s da stage: %s' % (model_name_, stage_)
+            msg = 'Fim: Enfilerando task para remover o modelo: %s da stage: %s' % (model_name_, stage_)
             logger.info(msg)
             create_sync_event_record('sync_ids', model_name_, 'delete_identifiers', msg)

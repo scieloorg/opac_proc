@@ -29,13 +29,13 @@ def task_differ_apply_for_selected_uuids(stage, model_name, action, uuids):
     """
 
     if stage not in ETL_STAGE_LIST:
-        raise ValueError(u'param stage: %s é inválido' % stage)
+        raise ValueError('param stage: %s é inválido' % stage)
 
     if model_name not in ETL_MODEL_NAME_LIST:
-        raise ValueError(u'Param: model_name:%s com valor inesperado!' % model_name)
+        raise ValueError('Param: model_name:%s com valor inesperado!' % model_name)
 
     logger.info(
-        u"[%s][%s] consumindo registros DIFF: %s para o modelo para %s UUIDs",
+        "[%s][%s] consumindo registros DIFF: %s para o modelo para %s UUIDs",
         stage, model_name, action, len(uuids))
 
     diff_class = ETL_DIFFERS_BY_MODEL[model_name]
@@ -51,10 +51,10 @@ def task_consume_diff_add(stage, model_name):
     """
 
     if stage not in ETL_STAGE_LIST:
-        raise ValueError(u'param stage: %s é inválido' % stage)
+        raise ValueError('param stage: %s é inválido' % stage)
 
     if model_name not in ETL_MODEL_NAME_LIST:
-        raise ValueError(u'param model_name: %s é inválido' % model_name)
+        raise ValueError('param model_name: %s é inválido' % model_name)
 
     action = 'add'
     SLICE_SIZE = 1000
@@ -67,7 +67,7 @@ def task_consume_diff_add(stage, model_name):
 
     for list_of_uuids in list_of_list_of_uuids:
         list_of_uuids_flat = [str(uuid) for uuid in list_of_uuids]
-        logger.info(u'enfilerando: consumo de UUUIDs selecionados (stage:%s, model: %s, action: %s)' % (stage, model_name, action))
+        logger.info('enfilerando: consumo de UUUIDs selecionados (stage:%s, model: %s, action: %s)' % (stage, model_name, action))
         r_queues.enqueue(
             'sync_ids', model_name,
             task_differ_apply_for_selected_uuids,
@@ -82,10 +82,10 @@ def task_consume_diff_update(stage, model_name):
     """
 
     if stage not in ETL_STAGE_LIST:
-        raise ValueError(u'param stage: %s é inválido' % stage)
+        raise ValueError('param stage: %s é inválido' % stage)
 
     if model_name not in ETL_MODEL_NAME_LIST:
-        raise ValueError(u'param model_name: %s é inválido' % model_name)
+        raise ValueError('param model_name: %s é inválido' % model_name)
 
     action = 'update'
     SLICE_SIZE = 1000
@@ -98,7 +98,7 @@ def task_consume_diff_update(stage, model_name):
 
     for list_of_uuids in list_of_list_of_uuids:
         list_of_uuids_flat = [str(uuid) for uuid in list_of_uuids]
-        logger.info(u'enfilerando: consumo de UUUIDs selecionados (stage:%s, model: %s, action: %s)' % (stage, model_name, action))
+        logger.info('enfilerando: consumo de UUUIDs selecionados (stage:%s, model: %s, action: %s)' % (stage, model_name, action))
         r_queues.enqueue(
             'sync_ids', model_name,
             task_differ_apply_for_selected_uuids,
@@ -113,10 +113,10 @@ def task_consume_diff_delete(stage, model_name):
     """
 
     if stage not in ETL_STAGE_LIST:
-        raise ValueError(u'param stage: %s é inválido' % stage)
+        raise ValueError('param stage: %s é inválido' % stage)
 
     if model_name not in ETL_MODEL_NAME_LIST:
-        raise ValueError(u'param model_name: %s é inválido' % model_name)
+        raise ValueError('param model_name: %s é inválido' % model_name)
 
     action = 'delete'
     SLICE_SIZE = 1000
@@ -129,7 +129,7 @@ def task_consume_diff_delete(stage, model_name):
 
     for list_of_uuids in list_of_list_of_uuids:
         list_of_uuids_flat = [str(uuid) for uuid in list_of_uuids]
-        logger.info(u'enfilerando: consumo de UUUIDs selecionados (stage:%s, model: %s, action: %s)' % (stage, model_name, action))
+        logger.info('enfilerando: consumo de UUUIDs selecionados (stage:%s, model: %s, action: %s)' % (stage, model_name, action))
         r_queues.enqueue(
             'sync_ids', model_name,
             task_differ_apply_for_selected_uuids,

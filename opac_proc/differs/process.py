@@ -27,7 +27,7 @@ class ProcessDiffersBase:
         elif action == 'delete':
             task_fn = self.task_produce_delete
         else:
-            raise ValueError(u'Param: action %s é inválido' % action)
+            raise ValueError('Param: action %s é inválido' % action)
 
         self.r_queues.enqueue(
             'sync_ids',
@@ -44,7 +44,7 @@ class ProcessDiffersBase:
         elif action == 'delete':
             task_fn = self.task_consume_delete
         else:
-            raise ValueError(u'Param: action %s é inválido' % action)
+            raise ValueError('Param: action %s é inválido' % action)
 
         self.r_queues.enqueue(
             'sync_ids',

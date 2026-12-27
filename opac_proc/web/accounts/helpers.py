@@ -12,5 +12,5 @@ def check_user_logged_in_or_redirect():
     """
 
     if not current_user.is_authenticated:
-        flash(u'Please log in to access this page.')
+        flash('Please log in to access this page.')
         return redirect(url_for('accounts.login', next=request.path or '/'))

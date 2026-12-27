@@ -121,7 +121,7 @@ class JournalTransformer(BaseTransformer):
         # mission
         if hasattr(xylose_journal, 'mission'):
             missions = []
-            for lang, des in xylose_journal.mission.items():
+            for lang, des in list(xylose_journal.mission.items()):
                 missions.append({
                     'language': lang,
                     'description': des

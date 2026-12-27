@@ -38,16 +38,16 @@ class IssueExtractor(BaseExtractor):
         """
         Conecta com a fonte (AM) e extrai todos os dados (Issue).
         """
-        logger.info(u'Inicia IssueExtactor.extract(%s) %s' % (
+        logger.info('Inicia IssueExtactor.extract(%s) %s' % (
             self.acronym, datetime.now()))
 
         issue = self.articlemeta.get_issue(collection=self.acronym, code=self.issue_pid)
         self._raw_data = issue
 
         if not self._raw_data:
-            msg = u"Não foi possível recuperar a Issue (acronym: %s). A informação é vazía" % self.acronym
+            msg = "Não foi possível recuperar a Issue (acronym: %s). A informação é vazía" % self.acronym
             logger.error(msg)
             raise Exception(msg)
 
-        logger.info(u'Fim IssueExtactor.extract(%s) %s' % (
+        logger.info('Fim IssueExtactor.extract(%s) %s' % (
             self.acronym, datetime.now()))

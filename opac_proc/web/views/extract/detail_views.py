@@ -9,37 +9,37 @@ OPAC_PROC_LOGS_DB_NAME = get_opac_logs_db_name()
 
 class ExtractCollectionDetailView(DetailView):
     model_class = models.ExtractCollection
-    page_title = u'Extract Collection Detail'
+    page_title = 'Extract Collection Detail'
 
 
 class ExtractJournalDetailView(DetailView):
     model_class = models.ExtractJournal
-    page_title = u'Extract Journal Detail'
+    page_title = 'Extract Journal Detail'
 
 
 class ExtractIssueDetailView(DetailView):
     model_class = models.ExtractIssue
-    page_title = u'Extract Issue Detail'
+    page_title = 'Extract Issue Detail'
 
 
 class ExtractArticleDetailView(DetailView):
     model_class = models.ExtractArticle
-    page_title = u'Extract Article Detail'
+    page_title = 'Extract Article Detail'
 
 
 class ExtractPressReleaseDetailView(DetailView):
     model_class = models.ExtractPressRelease
-    page_title = u'Extract Press Release Detail'
+    page_title = 'Extract Press Release Detail'
 
 
 class ExtractNewsDetailView(DetailView):
     model_class = models.ExtractNews
-    page_title = u'Extract News Detail'
+    page_title = 'Extract News Detail'
 
 
 class ExtractLogDetailView(DetailView):
     model_class = models.ExtractLog
-    page_title = u'Extract Log Detail'
+    page_title = 'Extract Log Detail'
 
     def get_document_by_id(self, object_id):
         """

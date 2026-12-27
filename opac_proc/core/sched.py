@@ -84,7 +84,7 @@ class SyncScheduler:
                 queue_name=self.queue_name,
                 timeout=self.timeout)
         else:
-            raise AttributeError(u'Falta definir a função da task e/ou args')
+            raise AttributeError('Falta definir a função da task e/ou args')
 
     def get_scheduler_instance(self):
         return self._rq_scheduler_instance

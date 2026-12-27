@@ -1,6 +1,6 @@
 # coding: utf-8
 from functools import wraps
-from urllib2 import URLError
+from urllib.error import URLError
 
 from prometheus_client import (
     Summary, CollectorRegistry, pushadd_to_gateway,
@@ -27,8 +27,8 @@ def get_job_name_of_func(func):
 
 
 def get_metric_instance_by_name(metric_name, custom_registry=None):
-    if metric_name not in metrics.keys():
-        raise ValueError(u'Não foi encontrada uma metrica com esse nome. foi definida?')
+    if metric_name not in list(metrics.keys()):
+        raise ValueError('Não foi encontrada uma metrica com esse nome. foi definida?')
     else:
         metric_definition = metrics[metric_name]
         if metric_definition['type'] == 'summary':

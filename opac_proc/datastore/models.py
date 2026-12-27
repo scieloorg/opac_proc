@@ -10,7 +10,7 @@ from mongoengine import (
     BooleanField,
     URLField
 )
-from base_mixin import BaseMixin, LoadedData
+from .base_mixin import BaseMixin, LoadedData
 
 from opac_proc.web import config
 from opac_proc.datastore import identifiers_models
@@ -929,7 +929,21 @@ signals.pre_save.connect(Message.pre_save, sender=Message)
 # #### LOGS
 
 
-class ExtractLog(DynamicDocument):
+class LogDocument(DynamicDocument):
+    meta = {'abstract': True}
+
+    @classmethod
+    def _get_capped_collection(cls):
+        # Restored logs can be regular collections. Keep their existing
+        # options and apply the configured limits only when creating one.
+        db = cls._get_db()
+        name = cls._get_collection_name()
+        if name in db.list_collection_names(filter={'name': name}):
+            return db[name]
+        return super()._get_capped_collection()
+
+
+class ExtractLog(LogDocument):
     meta = {
         'max_size': 104857600,  # 100 MB (104857600 Bytes)
         'max_documents': 100000,
@@ -938,7 +952,7 @@ class ExtractLog(DynamicDocument):
     }
 
 
-class TransformLog(DynamicDocument):
+class TransformLog(LogDocument):
     meta = {
         'max_size': 104857600,  # 100 MB (104857600 Bytes)
         'max_documents': 100000,
@@ -947,7 +961,7 @@ class TransformLog(DynamicDocument):
     }
 
 
-class LoadLog(DynamicDocument):
+class LoadLog(LogDocument):
     meta = {
         'max_size': 104857600,  # 100 MB (104857600 Bytes)
         'max_documents': 100000,
@@ -956,7 +970,7 @@ class LoadLog(DynamicDocument):
     }
 
 
-class DefaultLog(DynamicDocument):
+class DefaultLog(LogDocument):
     meta = {
         'max_size': 104857600,  # 100 MB (104857600 Bytes)
         'max_documents': 100000,

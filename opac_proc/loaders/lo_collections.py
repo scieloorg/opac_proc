@@ -42,12 +42,12 @@ class CollectionLoader(BaseLoader):
         metodo chamado na preparação dos dados a carregar no opac_schema
         deve retornar um valor válido para Collection.metrics
         """
-        logger.debug(u"iniciando: prepare_metrics")
+        logger.debug("iniciando: prepare_metrics")
         if hasattr(self.transform_model_instance, 'metrics'):
             metrics_dict = self.transform_model_instance.metrics
             metrics_doc = CollectionMetrics(**metrics_dict)
         else:
-            logger.info(u"Não existem 'metrics' transformados. uuid: %s" % self.transform_model_instance.uuid)
+            logger.info("Não existem 'metrics' transformados. uuid: %s" % self.transform_model_instance.uuid)
 
-        logger.debug(u"metrics criadas: %s", metrics_dict)
+        logger.debug("metrics criadas: %s", metrics_dict)
         return metrics_doc

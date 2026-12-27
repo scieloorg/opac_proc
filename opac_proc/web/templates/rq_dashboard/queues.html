@@ -1,0 +1,76 @@
+{% extends "rq_dashboard/base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <h1>Queues</h1>
+        <table id="queues" class="table table-striped">
+            <thead>
+                <tr><th>Queue</th><th class="narrow">Jobs</th></tr>
+            </thead>
+            <tbody>
+                <tr><td colspan="2">Loading...</td></tr>
+            </tbody>
+        </table>
+        <script name="queues-row" type="text/template">
+            <tr data-role="queue" <% if (d.count > 0) { %>class="info"<% } %>>
+                <td>
+                    <i class="glyphicon glyphicon-inbox text-muted" aria-hidden="true"></i>
+                    <a href="<%- d.queued_url %>"><%- d.name %></a>
+                </td>
+                <td><%- d.count %></td>
+            </tr>
+        </script>
+    </div>
+    <div class="col-md-6">
+        <h1>Workers</h1>
+        <table id="workers" class="table table-striped">
+            <thead>
+                <tr><th style="width:48px">State</th><th>Worker</th><th>Queues</th></tr>
+            </thead>
+            <tbody>
+                <tr><td colspan="3">Loading...</td></tr>
+            </tbody>
+        </table>
+        <script name="workers-row" type="text/template">
+            <tr data-role="worker">
+                <td>
+                    <i class="glyphicon glyphicon-<%= d.state === 'busy' ? 'play' : 'pause' %>"
+                       title="<%- d.state %>" aria-label="<%- d.state %>"></i>
+                </td>
+                <td style="overflow-wrap:anywhere"><%- d.name %></td>
+                <td><%- d.queues.join(', ') %></td>
+            </tr>
+        </script>
+    </div>
+</div>
+{% endblock %}
+
+{% block content_scripts %}
+$(function () {
+    function refreshTable(id, fetchRows, columns) {
+        var body = $('#' + id + ' tbody');
+        var render = _.template($('script[name=' + id + '-row]').html());
+
+        function refresh() {
+            fetchRows(function (rows, error) {
+                if (error) {
+                    body.html('<tr><td colspan="' + columns + '">Unable to load ' + id + '.</td></tr>');
+                } else if (!rows.length) {
+                    body.html('<tr><td colspan="' + columns + '">No ' + id + '.</td></tr>');
+                } else {
+                    body.html(rows.map(function (row) {
+                        return render({d: row});
+                    }).join(''));
+                }
+                setTimeout(refresh, POLL_INTERVAL);
+            });
+        }
+        refresh();
+    }
+
+    refreshTable('queues', api.getQueues, 2);
+    refreshTable('workers', api.getWorkers, 3);
+});
+{% endblock %}
