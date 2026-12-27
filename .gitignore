@@ -70,3 +70,5 @@ redis-data-dev
 
 # Data folder
 data
+.env*
+.backups/

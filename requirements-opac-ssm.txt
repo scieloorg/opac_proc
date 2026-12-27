@@ -1,0 +1,3 @@
+# This legacy package pins requests/grpc versions that do not support Python 3.11.
+# Its runtime dependencies are maintained explicitly in requirements.txt.
+-e git+https://github.com/scieloorg/opac_ssm_api@v2.0.1#egg=opac_ssm_api

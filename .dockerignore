@@ -1,2 +1,8 @@
 ./redis-data-dev
 ./data
+
+.env*
+.backups/
+.git
+**/__pycache__
+**/*.pyc
