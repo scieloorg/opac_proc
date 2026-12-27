@@ -1,0 +1,8 @@
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  ports:
+    - port: ${SERVICE_PORT}
+      protocol: TCP
+      targetPort: ${TARGET_PORT}
+      nodePort: ${NODE_PORT}
