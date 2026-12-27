@@ -43,20 +43,20 @@ def generic_task_enqueue_from_uuid_iterable(stage, model_name, model_class, r_qu
             model_instances_uuid_qs = model_class.objects.values_list('uuid')
 
         list_of_list_of_uuids = list(chunks(model_instances_uuid_qs, 1000))
-        logger.debug(u"obtive: %s listas de listas de UUIDs" % len(list_of_list_of_uuids))
+        logger.debug("obtive: %s listas de listas de UUIDs" % len(list_of_list_of_uuids))
         for list_of_uuids in list_of_list_of_uuids:
             logger.info("enfilerando este chunk de UUIDs: %s" % list_of_uuids)
             create_sync_event_record(
                 stage, model_name, target_fn,
-                u'Iniciando enfileramento de todos os registros (%s) do modelo: %s' % (len(list_of_uuids), model_name))
-            map(lambda uuid: r_queues.enqueue(stage, model_name, target_fn, uuid), list_of_uuids)
+                'Iniciando enfileramento de todos os registros (%s) do modelo: %s' % (len(list_of_uuids), model_name))
+            list(map(lambda uuid: r_queues.enqueue(stage, model_name, target_fn, uuid), list_of_uuids))
             create_sync_event_record(
                 stage, model_name, target_fn,
-                u'Finalizado enfileramento de todos os registros (%s) do modelo: %s' % (len(list_of_uuids), model_name))
+                'Finalizado enfileramento de todos os registros (%s) do modelo: %s' % (len(list_of_uuids), model_name))
     else:
         create_sync_event_record(
             stage, model_name, target_fn,
-            u'Inciando enfileramento de %s registros do modelo: %s' % (len(ids), model_name))
+            'Inciando enfileramento de %s registros do modelo: %s' % (len(ids), model_name))
 
         for oid in ids:
             try:
@@ -64,11 +64,11 @@ def generic_task_enqueue_from_uuid_iterable(stage, model_name, model_class, r_qu
                 uuid = obj.uuid
                 r_queues.enqueue(stage, model_name, target_fn, uuid)
             except model_class.DoesNotExist as e:
-                logger.error(u'Modelo (%s) não existe: %s. pk: %s' % (model_name, str(e), oid))
+                logger.error('Modelo (%s) não existe: %s. pk: %s' % (model_name, str(e), oid))
 
         create_sync_event_record(
             stage, model_name, target_fn,
-            u'Finalizando enfileramento de %s registros do modelo: %s' % (len(ids), model_name))
+            'Finalizando enfileramento de %s registros do modelo: %s' % (len(ids), model_name))
 
 
 # --------------------------------------------------- #
@@ -203,7 +203,7 @@ def enqueue_full_populate_task_by_model(model_name='all'):
     logger.info("Inicinado: enqueue_full_populate_task_by_model para modelo: %s", model_name)
     create_sync_event_record(
         'sync_ids', model_name, 'enqueue_full_populate_task_by_model',
-        u'Inciando enfileramento para preencher datas dos registros diff model: %s' % model_name)
+        'Inciando enfileramento para preencher datas dos registros diff model: %s' % model_name)
 
     # setup
     get_db_connection()
@@ -240,12 +240,12 @@ def enqueue_full_populate_task_by_model(model_name='all'):
     }
 
     if model_name == 'all':
-        for k, v in options.items():
+        for k, v in list(options.items()):
             model_class = v['model_class']
             task_fn = v['task_fn']
             logger.info("enfilerando stage: %s model_name: %s model_class: %s" % (stage, k, model_class))
             r_queues.enqueue(stage, k, task_fn)
-    elif model_name not in options.keys():
+    elif model_name not in list(options.keys()):
         raise ValueError('Param: model_name: %s inesperado' % model_name)
     else:
         model_class = options[model_name]['model_class']
@@ -255,6 +255,6 @@ def enqueue_full_populate_task_by_model(model_name='all'):
 
     create_sync_event_record(
         'sync_ids', model_name, 'enqueue_full_populate_task_by_model',
-        u'Fim do enfileramento para preencher datas dos registros diff model: %s' % model_name)
+        'Fim do enfileramento para preencher datas dos registros diff model: %s' % model_name)
 
     logger.info("Fim: enqueue_full_populate_task_by_model para modelo: %s", model_name)

@@ -23,7 +23,7 @@ def clean_idsync_scheduler_params(model_name):
         models_selected = MODEL_NAME_LIST
     elif model_name not in MODEL_NAME_LIST:
         model_options = str(['all'] + MODEL_NAME_LIST)
-        sys.exit(u'Modelo "%s" inválido. Opções: "all",%s ' % model_name, model_options)
+        sys.exit('Modelo "%s" inválido. Opções: "all",%s ' % model_name, model_options)
     else:
         models_selected = [model_name, ]
     return models_selected

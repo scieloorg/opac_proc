@@ -9,37 +9,37 @@ OPAC_PROC_LOGS_DB_NAME = get_opac_logs_db_name()
 
 class TransformCollectionDetailView(DetailView):
     model_class = models.TransformCollection
-    page_title = u'Transform Collection Detail'
+    page_title = 'Transform Collection Detail'
 
 
 class TransformJournalDetailView(DetailView):
     model_class = models.TransformJournal
-    page_title = u'Transform Journal Detail'
+    page_title = 'Transform Journal Detail'
 
 
 class TransformIssueDetailView(DetailView):
     model_class = models.TransformIssue
-    page_title = u'Transform Issue Detail'
+    page_title = 'Transform Issue Detail'
 
 
 class TransformArticleDetailView(DetailView):
     model_class = models.TransformArticle
-    page_title = u'Transform Article Detail'
+    page_title = 'Transform Article Detail'
 
 
 class TransformPressReleaseDetailView(DetailView):
     model_class = models.TransformPressRelease
-    page_title = u'Transform Press Release Detail'
+    page_title = 'Transform Press Release Detail'
 
 
 class TransformNewsDetailView(DetailView):
     model_class = models.TransformNews
-    page_title = u'Transform News Detail'
+    page_title = 'Transform News Detail'
 
 
 class TransformLogDetailView(DetailView):
     model_class = models.TransformLog
-    page_title = u'Transform Log Detail'
+    page_title = 'Transform Log Detail'
 
     def get_document_by_id(self, object_id):
         """

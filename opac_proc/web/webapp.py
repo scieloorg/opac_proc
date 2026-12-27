@@ -5,10 +5,11 @@ from raven.contrib.flask import Sentry
 import logging
 import rq_dashboard
 import rq_scheduler_dashboard
-import custom_jinja_filters
-from werkzeug.contrib.fixers import ProxyFix
+from . import custom_jinja_filters
+from werkzeug.middleware.proxy_fix import ProxyFix
 from flask import Flask, redirect, url_for
 from flask_mongoengine import MongoEngine, MongoEngineSessionInterface
+from mongoengine import disconnect
 from flask_debugtoolbar import DebugToolbarExtension
 from flask_login import LoginManager
 from flask_mail import Mail
@@ -18,6 +19,11 @@ sys.path.append(PROJECT_PATH)
 
 from opac_proc.web import urls
 from opac_proc.web.accounts.mixins import User
+from opac_proc.web.accounts.helpers import check_user_logged_in_or_redirect
+
+rq_scheduler_dashboard.blueprint.before_request(check_user_logged_in_or_redirect)
+rq_dashboard.blueprint.before_request(check_user_logged_in_or_redirect)
+
 
 db = MongoEngine()
 toolbar = DebugToolbarExtension()
@@ -47,6 +53,9 @@ def load_user(id):
 
 def register_extensions(app):
     login_manager.init_app(app)
+    # Some imported schemas register MongoEngine's default alias eagerly.
+    # Recreate it from this application's URI/settings.
+    disconnect(alias='default')
     db.init_app(app)
     app.session_interface = MongoEngineSessionInterface(db)
     toolbar.init_app(app)
@@ -57,10 +66,7 @@ def register_extensions(app):
 
 
 def regiter_bluprints(app):
-    from accounts import accounts
-    from accounts.helpers import check_user_logged_in_or_redirect
-    rq_scheduler_dashboard.blueprint.before_request(check_user_logged_in_or_redirect)
-    rq_dashboard.blueprint.before_request(check_user_logged_in_or_redirect)
+    from .accounts import accounts
     app.register_blueprint(accounts)
     app.register_blueprint(rq_scheduler_dashboard.blueprint, url_prefix='/scheduler')
     app.register_blueprint(rq_dashboard.blueprint, url_prefix='/dashboard')

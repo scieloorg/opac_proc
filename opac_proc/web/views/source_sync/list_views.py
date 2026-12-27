@@ -25,42 +25,42 @@ class IdentifiersCollectionListView(IdentifiersBaseListView):
     page_title = "Identifiers: Collection"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Acrônimo',
+            'field_label': 'Acrônimo',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },
@@ -68,42 +68,42 @@ class IdentifiersCollectionListView(IdentifiersBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Acrônimo',
+            'field_label': 'Acrônimo',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },
@@ -117,47 +117,47 @@ class IdentifiersJournalListView(IdentifiersBaseListView):
     page_title = "Identifiers: Journals"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Coleção',
+            'field_label': 'Coleção',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'ISSN',
+            'field_label': 'ISSN',
             'field_name': 'journal_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },
@@ -165,47 +165,47 @@ class IdentifiersJournalListView(IdentifiersBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Coleção',
+            'field_label': 'Coleção',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'ISSN',
+            'field_label': 'ISSN',
             'field_name': 'journal_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },
@@ -219,52 +219,52 @@ class IdentifiersIssueListView(IdentifiersBaseListView):
     page_title = "Identifiers: Issues"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Coleção',
+            'field_label': 'Coleção',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'ISSN',
+            'field_label': 'ISSN',
             'field_name': 'journal_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'Issue PID',
+            'field_label': 'Issue PID',
             'field_name': 'issue_pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },
@@ -272,52 +272,52 @@ class IdentifiersIssueListView(IdentifiersBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Coleção',
+            'field_label': 'Coleção',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'ISSN',
+            'field_label': 'ISSN',
             'field_name': 'journal_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'Issue PID',
+            'field_label': 'Issue PID',
             'field_name': 'issue_pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },
@@ -331,57 +331,57 @@ class IdentifiersArticleListView(IdentifiersBaseListView):
     page_title = "Identifiers: Articles"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Coleção',
+            'field_label': 'Coleção',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'ISSN',
+            'field_label': 'ISSN',
             'field_name': 'journal_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'Issue PID',
+            'field_label': 'Issue PID',
             'field_name': 'issue_pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Article PID',
+            'field_label': 'Article PID',
             'field_name': 'article_pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },
@@ -389,57 +389,57 @@ class IdentifiersArticleListView(IdentifiersBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Coleção',
+            'field_label': 'Coleção',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'ISSN',
+            'field_label': 'ISSN',
             'field_name': 'journal_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'Issue PID',
+            'field_label': 'Issue PID',
             'field_name': 'issue_pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Article PID',
+            'field_label': 'Article PID',
             'field_name': 'article_pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },
@@ -454,47 +454,47 @@ class IdentifiersPressReleaseListView(IdentifiersBaseListView):
 
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Coleção',
+            'field_label': 'Coleção',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'URL Id',
+            'field_label': 'URL Id',
             'field_name': 'url_id',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },
@@ -502,47 +502,47 @@ class IdentifiersPressReleaseListView(IdentifiersBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Coleção',
+            'field_label': 'Coleção',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'URL Id',
+            'field_label': 'URL Id',
             'field_name': 'url_id',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },
@@ -557,47 +557,47 @@ class IdentifiersNewsListView(IdentifiersBaseListView):
 
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Coleção',
+            'field_label': 'Coleção',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'URL Id',
+            'field_label': 'URL Id',
             'field_name': 'url_id',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },
@@ -605,47 +605,47 @@ class IdentifiersNewsListView(IdentifiersBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Coleção',
+            'field_label': 'Coleção',
             'field_name': 'collection_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'URL Id',
+            'field_label': 'URL Id',
             'field_name': 'url_id',
             'field_type': 'string'
         },
         {
-            'field_label': u'Criação',
+            'field_label': 'Criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Atualização',
+            'field_label': 'Atualização',
             'field_name': 'updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Processing Date',
+            'field_label': 'Processing Date',
             'field_name': 'processing_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Extração',
+            'field_label': 'Data Extração',
             'field_name': 'extract_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Transformação',
+            'field_label': 'Data Transformação',
             'field_name': 'transform_execution_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Data Carga',
+            'field_label': 'Data Carga',
             'field_name': 'load_execution_date',
             'field_type': 'date_time'
         },

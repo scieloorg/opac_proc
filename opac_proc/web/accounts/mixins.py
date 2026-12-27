@@ -7,8 +7,8 @@ from flask_login import (
     current_user, login_required, logout_user,
     UserMixin, AnonymousUserMixin,
     confirm_login, fresh_login_required)
-import models
-import notifications
+from . import models
+from . import notifications
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +56,7 @@ class User(UserMixin):
                 self.email_confirmed = db_user.email_confirmed
                 return self
             else:
-                logger.error(u"Can not retrieve user by email from email: %s", email)
+                logger.error("Can not retrieve user by email from email: %s", email)
                 return None
         except models.User.DoesNotExist as e:
             logger.warning(str(e))
@@ -129,4 +129,4 @@ class User(UserMixin):
 
 
 class Anonymous(AnonymousUserMixin):
-    name = u"Anonymous"
+    name = "Anonymous"

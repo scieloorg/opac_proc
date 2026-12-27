@@ -1,5 +1,5 @@
 # coding: utf-8
-from __future__ import unicode_literals
+
 
 import uuid
 from datetime import datetime
@@ -31,6 +31,15 @@ class BaseMixin(object):
     uuid = UUIDField(required=True, default=uuid.uuid4, unique=True)
 
     metadata = EmbeddedDocumentField(ProcessMetada)
+
+    def __init__(self, *args, **kwargs):
+        # Old ETL records store the five processing fields at the top level.
+        # Keep their original timestamps when hydrating a document.
+        if kwargs.get('metadata') is None:
+            legacy = {key: kwargs[key] for key in ProcessMetada._fields if key in kwargs}
+            if legacy:
+                kwargs['metadata'] = ProcessMetada(**legacy)
+        super().__init__(*args, **kwargs)
 
     @classmethod  # signal pre_save (asociar em cada modelo)
     def pre_save(cls, sender, document, **kwargs):
@@ -67,4 +76,4 @@ class BaseMixin(object):
                 document.update_reprocess_field(uuid)
 
     def __unicode__(self):
-        return unicode(self._id)
+        return str(self._id)

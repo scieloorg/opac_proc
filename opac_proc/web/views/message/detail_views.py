@@ -7,7 +7,7 @@ from opac_proc.web.views.generics.detail_views import DetailView
 class MessageDetailView(DetailView):
     methods = ['GET', 'PUT', 'DELETE']
     model_class = models.Message
-    page_title = u'Message Detail'
+    page_title = 'Message Detail'
     template_name = 'message/detail.html'
 
     def get_document_by_id(self, object_id):
@@ -22,10 +22,10 @@ class MessageDetailView(DetailView):
             'mark_as_read',
         ]
 
-        if 'action' not in request.form.keys():
-            abort(400, u'Não foi enviado o param. "action" na requisição!')
+        if 'action' not in list(request.form.keys()):
+            abort(400, 'Não foi enviado o param. "action" na requisição!')
         elif request.form['action'] not in expected_actions:
-            abort(400, u'Não param. "action" enviado na requisição não é válido!')
+            abort(400, 'Não param. "action" enviado na requisição não é válido!')
         else:
             action = request.form['action']
             try:
@@ -43,7 +43,7 @@ class MessageDetailView(DetailView):
                     'location': url_for('default.message_detail', object_id=object_id)
                 })
             except models.Message.DoesNotExist:
-                abort(404, u'Mensagem não existe (id: %s)' % object_id)
+                abort(404, 'Mensagem não existe (id: %s)' % object_id)
 
     def delete(self, object_id):
         try:
@@ -54,4 +54,4 @@ class MessageDetailView(DetailView):
                 'location': url_for('default.message_list')
             })
         except models.Message.DoesNotExist:
-            abort(404, u'Mensagem (com id: %s) não existe' % object_id)
+            abort(404, 'Mensagem (com id: %s) não existe' % object_id)

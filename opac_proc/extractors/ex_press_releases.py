@@ -38,7 +38,7 @@ class PressReleaseExtractor(BaseExtractor):
         feed = feedparser.parse(self.url)
         if feed.bozo == 1:
             bozo_exception_msg = feed.bozo_exception.getMessage()
-            msg = u'Não é possível parsear o feed (%s). Bozo exception message: %s' % (
+            msg = 'Não é possível parsear o feed (%s). Bozo exception message: %s' % (
                 self.url, bozo_exception_msg)
             logger.error(msg)
             raise Exception(msg)
@@ -50,7 +50,7 @@ class PressReleaseExtractor(BaseExtractor):
         """
         Conecta com a fonte (RSS do blog: scielo press releases) e extrai todos os dados (press releases).
         """
-        logger.debug(u'Inicia PressReleasesExtractor.extract(%s, %s, %s) %s',
+        logger.debug('Inicia PressReleasesExtractor.extract(%s, %s, %s) %s',
                      self.acronym, self.url, self.lang, datetime.now())
         self.get_instance_query = {  # update query filter
             'url_id': raw_entry['id']
@@ -68,9 +68,9 @@ class PressReleaseExtractor(BaseExtractor):
         self._raw_data['feed_url_used'] = self.url
 
         if not self._raw_data:
-            msg = u"Não foi possível recuperar o Press Release (url: %s, acronym: %s, lang: %s). A informação é vazía" % (self.url, self.acronym, self.lang)
+            msg = "Não foi possível recuperar o Press Release (url: %s, acronym: %s, lang: %s). A informação é vazía" % (self.url, self.acronym, self.lang)
             logger.error(msg)
             raise Exception(msg)
 
-        logger.debug(u'Fim PressReleasesExtractor.extract(%s, %s, %s) %s',
+        logger.debug('Fim PressReleasesExtractor.extract(%s, %s, %s) %s',
                      self.acronym, self.url, self.lang, datetime.now())

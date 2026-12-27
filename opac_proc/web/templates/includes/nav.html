@@ -178,8 +178,8 @@
       <ul class="nav navbar-nav navbar-right">
         {% if current_user.is_authenticated %}
           {# RQ DASHBOARDS #}
-          <li {% if request.path.startswith(url_for('rq_dashboard.overview')) %} class="active" {% endif %}>
-            <a href="{{ url_for('rq_dashboard.overview') }}">
+          <li {% if request.path.startswith(url_for('rq_dashboard.queues_overview')) %} class="active" {% endif %}>
+            <a href="{{ url_for('rq_dashboard.queues_overview') }}">
               <i class="glyphicon glyphicon-blackboard"></i>
               Dashboard
             </a>

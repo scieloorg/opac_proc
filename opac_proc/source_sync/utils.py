@@ -1,5 +1,6 @@
 # coding: utf-8
 from dateutil.parser import parse as dateutil_parse
+from datetime import datetime
 
 MODEL_NAME_LIST = [
     'collection',
@@ -54,4 +55,6 @@ def parse_issue_pid_from_article_code(code):
 
 
 def parse_date_str_to_datetime_obj(date_str):
+    if isinstance(date_str, datetime):
+        return date_str
     return dateutil_parse(date_str)

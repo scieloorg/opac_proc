@@ -44,5 +44,5 @@ class ArticleExtractor(BaseExtractor):
             body=True)
         self._raw_data = article
         if not self._raw_data:
-            msg = u"Não foi possível recuperar a Article (acronym: %s). A informação é vazía" % self.acronym
+            msg = "Não foi possível recuperar a Article (acronym: %s). A informação é vazía" % self.acronym
             raise RuntimeError(msg)

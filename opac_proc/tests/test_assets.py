@@ -5,14 +5,14 @@ import os
 from datetime import datetime
 from io import BytesIO
 from unittest import skip
-from urlparse import urlsplit
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 from lxml import etree
 from mock import patch, call
 from xylose.scielodocument import Article
 
-from base import BaseTestCase
+from .base import BaseTestCase
 from opac_proc.core import utils
 from opac_proc.core.assets import Assets, AssetXML, AssetHTMLS
 from opac_proc.core.ssm_handler import SSMHandler
@@ -57,52 +57,52 @@ ssm_in_memory = {}
 
 class MockedXyloseJournal:
     def __init__(self):
-        self.acronym = u'test'
-        self.scielo_issn = u'0101-0101'
+        self.acronym = 'test'
+        self.scielo_issn = '0101-0101'
 
     def any_issn(self):
-        return u'0101-0101'
+        return '0101-0101'
 
 
 class MockedXyloseArticle:
     def __init__(self):
-        self.collection_acronym = u'scl'
+        self.collection_acronym = 'scl'
         self.journal = MockedXyloseJournal()
-        self.assets_code = u'v2n1'
+        self.assets_code = 'v2n1'
         self.data_model_version = 'xml'
-        self.doi = u'10.2564/0101-01012018000100001'
-        self.publisher_id = u'S0101-01012018000100001'
+        self.doi = '10.2564/0101-01012018000100001'
+        self.publisher_id = 'S0101-01012018000100001'
 
     def original_language(self, *kwargs):
-        return u'es'
+        return 'es'
 
     def file_code(self, *kwargs):
-        return u'xml_file'
+        return 'xml_file'
 
 
 class MockedXyloseArticleHTML:
     def __init__(self):
-        self.collection_acronym = u'scl'
+        self.collection_acronym = 'scl'
         self.journal = MockedXyloseJournal()
-        self.assets_code = u'v1n2'
+        self.assets_code = 'v1n2'
         self.data_model_version = 'html'
-        self.doi = u'10.2564/0101-01012018000100001'
-        self.publisher_id = u'S0101-01012018000100001'
+        self.doi = '10.2564/0101-01012018000100001'
+        self.publisher_id = 'S0101-01012018000100001'
 
     def original_language(self, iso_format=None):
-        return u'es'
+        return 'es'
 
     def original_html(self, iso_format=None):
         return HTML_TEST_CONTENT
 
     def translated_htmls(self, iso_format=None):
         return {
-            u'pt': '{}\n<p>Portugues</p>'.format(HTML_TEST_CONTENT),
-            u'en': '{}\n<p>English</p>'.format(HTML_TEST_CONTENT),
+            'pt': '{}\n<p>Portugues</p>'.format(HTML_TEST_CONTENT),
+            'en': '{}\n<p>English</p>'.format(HTML_TEST_CONTENT),
         }
 
     def file_code(self, *kwargs):
-        return u'html_file'
+        return 'html_file'
 
 
 class SSMHandlerStub(SSMHandler):
@@ -127,7 +127,7 @@ class SSMHandlerStub(SSMHandler):
             else:
                 assets_by_filename = [
                     asset
-                    for asset in ssm_in_memory.values()
+                    for asset in list(ssm_in_memory.values())
                     if asset['filename'] == self.name
                 ]
                 if assets_by_filename:
@@ -145,7 +145,7 @@ class SSMHandlerStub(SSMHandler):
     def register(self):
         self.metadata['registration_date'] = datetime.now().isoformat()
         self.uuid = '123456789-123456789'
-        url_path = u'media/assets/{}/{}'.format(self.bucket_name,
+        url_path = 'media/assets/{}/{}'.format(self.bucket_name,
                                                 self.name)
         asset = {
             'uuid': self.uuid,
@@ -155,14 +155,14 @@ class SSMHandlerStub(SSMHandler):
             'metadata': self.metadata,
             'bucket_name': self.bucket_name,
             'absolute_url': url_path,
-            'full_absolute_url': '{}/{}'.format('ssm.scielo.org', url_path)
+            'full_absolute_url': '{}/{}'.format('assets.example.invalid', url_path)
         }
         ssm_in_memory.update({self._checksum_sha256: asset})
         return self.uuid
 
     def get_urls(self):
         return {
-            'url_path': u'media/assets/{}/{}'.format(self.bucket_name,
+            'url_path': 'media/assets/{}/{}'.format(self.bucket_name,
                                                      self.name)
         }
 
@@ -189,7 +189,7 @@ class TestAssets(BaseTestCase):
     def setUp(self):
         self.mocked_xylose_article = MockedXyloseArticle()
         self.xml_content = etree.fromstring(
-            XML_TEST_CONTENT,
+            XML_TEST_CONTENT.encode('utf-8'),
             etree.XMLParser(remove_blank_text=True)
         )
         ssm_in_memory.clear()
@@ -279,7 +279,8 @@ class TestAssets(BaseTestCase):
             </body>
         </article>"""
         mocked_get_content.return_value = etree.fromstring(
-            xml_test_content, etree.XMLParser(remove_blank_text=True))
+            xml_test_content.encode('utf-8'),
+            etree.XMLParser(remove_blank_text=True))
 
         asset = AssetXML(self.mocked_xylose_article)
         expected = [
@@ -314,7 +315,8 @@ class TestAssets(BaseTestCase):
             </body>
         </article>"""
         mocked_get_content.return_value = etree.fromstring(
-            xml_test_content, etree.XMLParser(remove_blank_text=True))
+            xml_test_content.encode('utf-8'),
+            etree.XMLParser(remove_blank_text=True))
 
         asset = AssetXML(self.mocked_xylose_article)
         expected = [
@@ -344,7 +346,7 @@ class TestAssets(BaseTestCase):
             self.assertEqual(media_path, expected)
 
     def setup_register_xml_medias_tests(self):
-        self.medias_bytes = [BytesIO(str(n)) for n in range(7)]
+        self.medias_bytes = [BytesIO(str(n).encode('utf-8')) for n in range(7)]
         self.filenames = [
             "1414-431X-bjmbr-1414-431X20176177-gf0{}.jpg".format(count)
             for count in range(1, 8)
@@ -393,19 +395,19 @@ class TestAssets(BaseTestCase):
     ):
         mocked_ssmhandler_exists.return_value = (0, [])
         mocked_ssmhandler_get_urls.return_value = {
-            'url': u'http://ssm.scielo.org/media/assets/4853/filename_t8krr12',
-            'url_path': u'/media/assets/4853/filename_t8krr12'
+            'url': 'http://assets.example.invalid/media/assets/4853/filename_t8krr12',
+            'url_path': '/media/assets/4853/filename_t8krr12'
         }
         asset_xml = AssetXML(self.mocked_xylose_article)
         result = asset_xml._register_ssm_media(
-            BytesIO('1'),
+            BytesIO(b'1'),
             'image.jpg',
             'img',
             self.generate_metadata('image.jpg', asset_xml)
         )
         mocked_ssmhandler_remove.assert_not_called()
         mocked_ssmhandler_register.assert_called_once()
-        self.assertEqual(u'/media/assets/4853/filename_t8krr12', result)
+        self.assertEqual('/media/assets/4853/filename_t8krr12', result)
 
     @patch.object(SSMHandler, 'exists')
     @patch.object(SSMHandler, 'remove')
@@ -422,12 +424,12 @@ class TestAssets(BaseTestCase):
             1,
             [{
                 'uuid': '1234-1234',
-                'url': u'http://ssm.scielo.org/media/assets/4853/filename_t8krr12',
-                'absolute_url': u'http://ssm.scielo.org/media/assets/4853/t8krr12'
+                'url': 'http://assets.example.invalid/media/assets/4853/filename_t8krr12',
+                'absolute_url': 'http://assets.example.invalid/media/assets/4853/t8krr12'
             }])
         asset_xml = AssetXML(self.mocked_xylose_article)
         result = asset_xml._register_ssm_media(
-            BytesIO('1'),
+            BytesIO(b'1'),
             'image.jpg',
             'img',
             self.generate_metadata('image.jpg', asset_xml)
@@ -435,7 +437,7 @@ class TestAssets(BaseTestCase):
         mocked_ssmhandler_remove.assert_not_called()
         mocked_ssmhandler_register.assert_not_called()
         mocked_ssmhandler_get_urls.assert_not_called()
-        self.assertEqual(u'http://ssm.scielo.org/media/assets/4853/t8krr12',
+        self.assertEqual('http://assets.example.invalid/media/assets/4853/t8krr12',
                          result)
 
     @patch.object(SSMHandler, 'exists')
@@ -451,19 +453,19 @@ class TestAssets(BaseTestCase):
     ):
         mocked_ssmhandler_exists.return_value = (2, [{'uuid': '1234-1234'}])
         mocked_ssmhandler_get_urls.return_value = {
-            'url': u'http://ssm.scielo.org/media/assets/4853/filename_t8krr12',
-            'url_path': u'/media/assets/4853/filename_t8krr12'
+            'url': 'http://assets.example.invalid/media/assets/4853/filename_t8krr12',
+            'url_path': '/media/assets/4853/filename_t8krr12'
         }
         asset_xml = AssetXML(self.mocked_xylose_article)
         result = asset_xml._register_ssm_media(
-            BytesIO('1'),
+            BytesIO(b'1'),
             'image.jpg',
             'img',
             self.generate_metadata('image.jpg', asset_xml)
         )
         mocked_ssmhandler_remove.assert_called_once_with('1234-1234')
         mocked_ssmhandler_register.assert_called_once()
-        self.assertEqual(u'/media/assets/4853/filename_t8krr12', result)
+        self.assertEqual('/media/assets/4853/filename_t8krr12', result)
 
     @patch('opac_proc.core.assets.SSMHandler')
     def test_register_ssm_asset_error_if_sss_handler_exception(
@@ -483,7 +485,7 @@ class TestAssets(BaseTestCase):
         instance = MockedSSMHandler.return_value
         instance.exists.return_value = (0, [])
         asset_xml = AssetXML(self.mocked_xylose_article)
-        pfile = BytesIO('1')
+        pfile = BytesIO(b'1')
         asset_xml._register_ssm_asset(
             pfile,
             'article.xml',
@@ -520,21 +522,21 @@ class TestAssets(BaseTestCase):
         mocked_ssmhandler_exists
     ):
         mocked_ssmhandler_exists.return_value = (0, [])
-        mocked_ssmhandler_register.return_value = u'1234-1234'
+        mocked_ssmhandler_register.return_value = '1234-1234'
         mocked_ssmhandler_get_urls.return_value = {
-            'url': u'http://ssm.scielo.org/media/assets/4853/article.xml',
-            'url_path': u'/media/assets/4853/article.xml'
+            'url': 'http://assets.example.invalid/media/assets/4853/article.xml',
+            'url_path': '/media/assets/4853/article.xml'
         }
         asset_xml = AssetXML(self.mocked_xylose_article)
         result = asset_xml._register_ssm_asset(
-            BytesIO('1'),
+            BytesIO(b'1'),
             'article.xml',
             'xml',
             asset_xml.get_metadata()
         )
         mocked_ssmhandler_remove.assert_not_called()
         self.assertEqual(
-            (u'1234-1234', u'/media/assets/4853/article.xml'), result)
+            ('1234-1234', '/media/assets/4853/article.xml'), result)
 
     @patch.object(SSMHandler, 'exists')
     @patch.object(SSMHandler, 'remove')
@@ -551,12 +553,12 @@ class TestAssets(BaseTestCase):
             1,
             [{
                 'uuid': '1234-1234',
-                'url': u'http://ssm.scielo.org/media/assets/4853/article.xml',
-                'full_absolute_url': u'http://ssm.scielo.org/media/assets/4853/article.xml'
+                'url': 'http://assets.example.invalid/media/assets/4853/article.xml',
+                'full_absolute_url': 'http://assets.example.invalid/media/assets/4853/article.xml'
             }])
         asset_xml = AssetXML(self.mocked_xylose_article)
         result = asset_xml._register_ssm_asset(
-            BytesIO('1'),
+            BytesIO(b'1'),
             'article.xml',
             'xml',
             asset_xml.get_metadata()
@@ -565,7 +567,7 @@ class TestAssets(BaseTestCase):
         mocked_ssmhandler_register.assert_not_called()
         mocked_ssmhandler_get_urls.assert_not_called()
         self.assertEqual(
-            ('1234-1234', u'http://ssm.scielo.org/media/assets/4853/article.xml'),
+            ('1234-1234', 'http://assets.example.invalid/media/assets/4853/article.xml'),
             result)
 
     @patch.object(SSMHandler, 'exists')
@@ -580,21 +582,21 @@ class TestAssets(BaseTestCase):
         mocked_ssmhandler_exists
     ):
         mocked_ssmhandler_exists.return_value = (2, [{'uuid': '1234-1234'}])
-        mocked_ssmhandler_register.return_value = u'1234-1234'
+        mocked_ssmhandler_register.return_value = '1234-1234'
         mocked_ssmhandler_get_urls.return_value = {
-            'url': u'http://ssm.scielo.org/media/assets/4853/article.xml',
-            'url_path': u'/media/assets/4853/article.xml'
+            'url': 'http://assets.example.invalid/media/assets/4853/article.xml',
+            'url_path': '/media/assets/4853/article.xml'
         }
         asset_xml = AssetXML(self.mocked_xylose_article)
         result = asset_xml._register_ssm_asset(
-            BytesIO('1'),
+            BytesIO(b'1'),
             'article.xml',
             'xml',
             asset_xml.get_metadata()
         )
         mocked_ssmhandler_remove.assert_called_once_with('1234-1234')
         self.assertEqual(
-            ('1234-1234', u'/media/assets/4853/article.xml'), result)
+            ('1234-1234', '/media/assets/4853/article.xml'), result)
 
     def test_register_xml_medias_no_medias(self):
         def no_medias():
@@ -683,7 +685,7 @@ class TestAssets(BaseTestCase):
             	<graphic mimetype="image" xlink:href="data/1414-431X-bjmbr-1414-431X20176177-gf07.jpg"/>
             </body>
         </article>"""
-        expected = etree.fromstring(expected_xml,
+        expected = etree.fromstring(expected_xml.encode('utf-8'),
                                     etree.XMLParser(remove_blank_text=True))
         asset_xml = AssetXML(self.mocked_xylose_article)
         asset_xml._register_xml_medias()
@@ -821,7 +823,7 @@ class TestAssetHTMLS(BaseTestCase):
         asset_htmls = AssetHTMLS(self.mocked_xylose_article)
         asset_htmls.register()
         mocked_logger_error.assert_called_once_with(
-            u"Artigo com o PID: %s, não tem HTML",
+            "Artigo com o PID: %s, não tem HTML",
             self.mocked_xylose_article.publisher_id
         )
         mocked_add_htmls.assert_not_called()
@@ -857,7 +859,7 @@ class TestAssetHTMLS(BaseTestCase):
         )
         expected = [
             call(html, 'html.parser')
-            for html in self.htmls.values()
+            for html in list(self.htmls.values())
         ]
         asset_htmls = AssetHTMLS(self.mocked_xylose_article)
         asset_htmls._add_htmls(self.htmls)
@@ -874,7 +876,7 @@ class TestAssetHTMLS(BaseTestCase):
     ):
         parsed_htmls = [
             BeautifulSoup(html, 'html.parser')
-            for html in self.htmls.values()
+            for html in list(self.htmls.values())
         ]
         MockedBeautifulSoup.side_effect = parsed_htmls
         mocked_register_ssm_asset.return_value = (
@@ -898,8 +900,8 @@ class TestAssetHTMLS(BaseTestCase):
         mocked_register_html_media_assets,
         mocked_render_from_template
     ):
-        mocked_register_html_media_assets.side_effect = self.htmls.values()
-        mocked_render_from_template.side_effect = self.htmls.values()
+        mocked_register_html_media_assets.side_effect = list(self.htmls.values())
+        mocked_render_from_template.side_effect = list(self.htmls.values())
         expected = [
             call(
                 self.template_directory,
@@ -910,7 +912,7 @@ class TestAssetHTMLS(BaseTestCase):
                     'css_print': config.OPAC_PROC_ARTICLE_PRINT_CSS_URL
                 }
             )
-            for html in self.htmls.values()
+            for html in list(self.htmls.values())
         ]
         asset_htmls = AssetHTMLS(self.mocked_xylose_article)
         asset_htmls._add_htmls(self.htmls)
@@ -935,7 +937,7 @@ class TestAssetHTMLS(BaseTestCase):
         """
         mocked_open_asset.return_value = BytesIO(b'12345')
         mocked_register_ssm_asset.return_value = (None, None)
-        html_dict = {u'es': original_html}
+        html_dict = {'es': original_html}
         html_soup = BeautifulSoup(original_html, 'html.parser')
         asset_htmls = AssetHTMLS(self.mocked_xylose_article)
         updated_html = asset_htmls._register_html_media_assets(html_soup)
@@ -971,7 +973,7 @@ class TestAssetHTMLS(BaseTestCase):
         test_urls = [
             ('uuid' + lang,
              'http://ssm.scielo.br/assets/test/v1n2/{}.html'.format(lang))
-            for lang in self.htmls.keys()
+            for lang in list(self.htmls.keys())
         ]
         expected = [
             {
@@ -979,7 +981,7 @@ class TestAssetHTMLS(BaseTestCase):
                 'lang': lang,
                 'url': html_url
             }
-            for lang, html_url in zip(self.htmls.keys(),
+            for lang, html_url in zip(list(self.htmls.keys()),
                                       [x[1] for x in test_urls])
         ]
         mocked_register_ssm_asset.side_effect = test_urls
@@ -1099,13 +1101,13 @@ class TestAssetHTMLS(BaseTestCase):
         parsed_html = BeautifulSoup(html_test_content, 'html.parser')
         asset_htmls = AssetHTMLS(self.mocked_xylose_article)
         metadata = asset_htmls.get_metadata()
-        metadata.update({'file_path': u"/app/data/img/test/v1n2/01fig05.png",
+        metadata.update({'file_path': "/app/data/img/test/v1n2/01fig05.png",
                          'bucket_name': asset_htmls.bucket_name,
                          'type': "img",
-                         'origin_path': u"img/revistas/test/v1n2/01fig05.png"})
+                         'origin_path': "img/revistas/test/v1n2/01fig05.png"})
         asset_htmls._register_html_media_assets(parsed_html)
         mocked_register_ssm_media.assert_called_once_with(
-            pfile, u"01fig05.png", "img", metadata)
+            pfile, "01fig05.png", "img", metadata)
 
     def test_normalize_media_path_tif_to_jpg(self):
         asset = AssetHTMLS(self.mocked_xylose_article)
@@ -1287,13 +1289,13 @@ class TestAssetHTMLS(BaseTestCase):
         mocked_open_asset.assert_any_call(
             "/app/data/img/test/v1n2/html/01tab01.htm")
         self.assertEqual(len(ssm_in_memory), len(pfiles))
-        for ssm_asset in ssm_in_memory.values():
-            origin_path = u"../a01tab01.gif"
+        for ssm_asset in list(ssm_in_memory.values()):
+            origin_path = "../a01tab01.gif"
             if ssm_asset['metadata']['origin_path'] == origin_path:
                 ssm_file = ssm_asset['pfile']
                 ssm_file.seek(0)
                 ssm_content = ssm_file.read()
-                self.assertEqual('a01tab01.gif', ssm_content)
+                self.assertEqual(b'a01tab01.gif', ssm_content)
             else:
                 ssm_file_soup = BeautifulSoup(
                     ssm_asset['pfile'],
@@ -1357,4 +1359,4 @@ class TestAssetHTMLS(BaseTestCase):
         self.assertIsNotNone(result)
         self.assertNotEqual(result, parsed_html)
         for expected in changed_urls:
-            self.assertIn(expected.encode('utf-8'), str(result))
+            self.assertIn(expected, str(result))

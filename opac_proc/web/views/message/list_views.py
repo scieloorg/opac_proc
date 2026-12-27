@@ -13,32 +13,32 @@ class MessageListView(ListView):
     page_title = "List: Messages"
     list_columns = [
         {
-            'field_label': u'Assunto',
+            'field_label': 'Assunto',
             'field_name': 'subject',
             'field_type': 'string'
         },
         {
-            'field_label': u'Tipo',
+            'field_label': 'Tipo',
             'field_name': 'msg_type',
             'field_type': 'string'
         },
         {
-            'field_label': u'Fase',
+            'field_label': 'Fase',
             'field_name': 'stage',
             'field_type': 'string'
         },
         {
-            'field_label': u'Modelo',
+            'field_label': 'Modelo',
             'field_name': 'model_name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Não lida?',
+            'field_label': 'Não lida?',
             'field_name': 'unread',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Data de criação',
+            'field_label': 'Data de criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },
@@ -46,32 +46,32 @@ class MessageListView(ListView):
 
     list_filters = [
         {
-            'field_label': u'Assunto',
+            'field_label': 'Assunto',
             'field_name': 'subject',
             'field_type': 'string'
         },
         {
-            'field_label': u'Tipo',
+            'field_label': 'Tipo',
             'field_name': 'msg_type',
             'field_type': 'string'
         },
         {
-            'field_label': u'Fase',
+            'field_label': 'Fase',
             'field_name': 'stage',
             'field_type': 'string'
         },
         {
-            'field_label': u'Modelo',
+            'field_label': 'Modelo',
             'field_name': 'model_name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Não lida?',
+            'field_label': 'Não lida?',
             'field_name': 'unread',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Data de criação',
+            'field_label': 'Data de criação',
             'field_name': 'created_at',
             'field_type': 'date_time'
         },

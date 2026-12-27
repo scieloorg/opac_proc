@@ -175,7 +175,7 @@ class SSMHandler(object):
             # Return: (1, [asset, asset, ...]) 1
             return (1, assets)
         else:
-            raise ValueError(u'O param metadata do ativo teve conter: %s', ', '.join(creteria))
+            raise ValueError('O param metadata do ativo teve conter: %s', ', '.join(creteria))
 
     def remove(self, id):
         """

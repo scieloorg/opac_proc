@@ -3,11 +3,11 @@
     {% if field_type == 'string' %}
         {{ obj_val }}
     {% elif field_type == 'date' %}
-        {% if obj_val %}
+        {% if obj_val.strftime is defined %}
             {{ obj_val.strftime('%Y-%m-%d') }}
         {% endif %}
     {% elif field_type == 'date_time' %}
-        {% if obj_val %}
+        {% if obj_val.strftime is defined %}
             {{ obj_val.strftime('%Y-%m-%d %H:%M:%S') }}
         {% endif %}
     {% elif field_type == 'boolean' %}

@@ -1,7 +1,7 @@
 # coding:utf-8
 
-from flask import current_app
 from flask_testing import TestCase
+from opac_proc.web.webapp import create_app
 
 
 class BaseTestCase(TestCase):
@@ -10,7 +10,4 @@ class BaseTestCase(TestCase):
         super(BaseTestCase, self).__init__(*args, **kwargs)
 
     def create_app(self):
-        app = current_app
-        app.config['TESTING'] = True
-        app.config['DEBUG'] = False
-        return app
+        return create_app(test_mode=True)

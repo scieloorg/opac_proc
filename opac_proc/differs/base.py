@@ -137,22 +137,22 @@ class DifferBase(object):
 
     def __init__(self):
         if self.model_name is None:
-            raise AttributeError(u'Falta definir atributo: model_name')
+            raise AttributeError('Falta definir atributo: model_name')
 
         if self.ex_model_class is None:
-            raise AttributeError(u'Falta definir atributo: ex_model_class')
+            raise AttributeError('Falta definir atributo: ex_model_class')
 
         if self.tr_model_class is None:
-            raise AttributeError(u'Falta definir atributo: tr_model_class')
+            raise AttributeError('Falta definir atributo: tr_model_class')
 
         if self.lo_model_class is None:
-            raise AttributeError(u'Falta definir atributo: lo_model_class')
+            raise AttributeError('Falta definir atributo: lo_model_class')
 
         if self.id_model_class is None:
-            raise AttributeError(u'Falta definir atributo: id_model_class')
+            raise AttributeError('Falta definir atributo: id_model_class')
 
         if self.diff_model_class is None:
-            raise AttributeError(u'Falta definir atributo: diff_model_class')
+            raise AttributeError('Falta definir atributo: diff_model_class')
 
         if self._db is None:
             self._db = get_db_connection()
@@ -183,7 +183,7 @@ class DifferBase(object):
         elif obj.count() == 1:
             return obj.first()
         else:
-            error_msg = u'Muitos documentos retornados (modelo: %s) com a query: %s' % (
+            error_msg = 'Muitos documentos retornados (modelo: %s) com a query: %s' % (
                 self.model_name, model_selector_filter_dict)
             raise Exception(error_msg)
 
@@ -243,7 +243,7 @@ class DifferBase(object):
             is_loaded = self.is_loaded(target_uuid)
             return is_transformed and not is_loaded
         else:
-            raise ValueError(u'Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
+            raise ValueError('Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
 
     def check_update_operation(self, stage, target_uuid):
         """
@@ -280,7 +280,7 @@ class DifferBase(object):
             else:
                 return False
         else:
-            raise ValueError(u'Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
+            raise ValueError('Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
 
     def check_delete_operation(self, stage, target_uuid):
         """
@@ -301,7 +301,7 @@ class DifferBase(object):
             is_loaded = self.is_loaded(target_uuid)
             return is_loaded and not is_transformed
         else:
-            raise ValueError(u'Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
+            raise ValueError('Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
 
     def collect_add_records(self, stage):
         """
@@ -335,7 +335,7 @@ class DifferBase(object):
                 ).values_list('uuid')
                 return self.tr_model_class.objects.filter(uuid__in=transformed_uuids).values_list('uuid')
         else:
-            raise ValueError(u'Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
+            raise ValueError('Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
 
     def collect_update_records(self, stage, since_date=None):
         """
@@ -364,7 +364,7 @@ class DifferBase(object):
         if since_date is None:
             since_date = datetime.now() - timedelta(days=7)  # hoje - 7 dias
         elif not isinstance(since_date, datetime):
-            raise ValueError(u'Param: since_date deve ser uma instânciade datetime')
+            raise ValueError('Param: since_date deve ser uma instânciade datetime')
 
         if stage in STAGE_LIST:
             # obtemos os UUID dos modelos identifiers que foram modificados recentemente
@@ -382,7 +382,7 @@ class DifferBase(object):
             else:
                 return []
         else:
-            raise ValueError(u'Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
+            raise ValueError('Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
 
     def collect_delete_records(self, stage):
         """
@@ -414,7 +414,7 @@ class DifferBase(object):
                 return self.lo_model_class.objects.filter(
                     uuid__nin=transformed_uuids).values_list('uuid')
         else:
-            raise ValueError(u'Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
+            raise ValueError('Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
 
     def get_model_class_to_collect_diff_data(self, stage, action):
         """
@@ -459,7 +459,7 @@ class DifferBase(object):
             # salvamos o registro de modelo Diff
             self.diff_model_class(**doc_data).save()
         else:
-            raise ValueError(u'Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
+            raise ValueError('Parametro: "stage" inválido! Valores esperados: "extract" ou "transform" ou "load"!')
 
     def get_uuids_unapplied(self, stage, action):
         return self.diff_model_class.objects.filter(
@@ -487,5 +487,5 @@ class DifferBase(object):
                 done_at=None).update(
                     set__done_at=datetime.now())
         else:
-            raise ValueError(u'Param action com valor inesperado: %s' % action)
+            raise ValueError('Param action com valor inesperado: %s' % action)
 

@@ -98,7 +98,7 @@ class RQueues(Singleton):
         return queue
 
     def create_queues_for_stage(self, stage):
-        for model in self.q_names[stage].keys():
+        for model in list(self.q_names[stage].keys()):
             q = self.queues[stage][model]
             if q is None:
                 self.queues[stage][model] = self.create_queue(stage, model)

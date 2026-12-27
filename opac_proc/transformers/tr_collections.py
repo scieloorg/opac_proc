@@ -28,15 +28,15 @@ class CollectionTransformer(BaseTransformer):
     def get_extract_model_instance(self, key):
         # retornamos uma instancia de ExtractCollection
         # buscando pela key (=acronym)
-        logger.debug(u"CollectionTransformer: extraindo a e_collection com acronym: %s" % key)
+        logger.debug("CollectionTransformer: extraindo a e_collection com acronym: %s" % key)
         return self.extract_model_class.objects.get(acronym=key)
 
     @update_metadata
     def transform(self):
-        logger.info(u'Inicia CollectionTransformer.transform')
+        logger.info('Inicia CollectionTransformer.transform')
         self.transform_model_instance['uuid'] = self.extract_model_instance.uuid
         self.transform_model_instance['acronym'] = self.extract_model_instance.acronym
         self.transform_model_instance['name'] = self.extract_model_instance.name
         self.transform_model_instance['metrics'] = self.extract_model_instance.metrics
-        logger.info(u'Fim CollectionTransformer.transform')
+        logger.info('Fim CollectionTransformer.transform')
         return self.transform_model_instance

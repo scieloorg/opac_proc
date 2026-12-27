@@ -35,8 +35,8 @@ class NewsExtractor(BaseExtractor):
     def get_feed_entries(self):
         feed = feedparser.parse(self.url)
         if feed.bozo == 1:
-            bozo_exception_msg = feed.bozo_exception.getMessage()
-            msg = u'Não é possível parsear o feed (%s). Bozo exception message: %s' % (
+            bozo_exception_msg = str(feed.bozo_exception)
+            msg = 'Não é possível parsear o feed (%s). Bozo exception message: %s' % (
                 self.url, bozo_exception_msg)
             logger.error(msg)
             raise Exception(msg)
@@ -48,7 +48,7 @@ class NewsExtractor(BaseExtractor):
         """
         Conecta com a fonte (RSS do blog: scielo em perspectiva) e extrai todas as noticias.
         """
-        logger.debug(u'Inicia NewsExtractor.extract(%s, %s) %s',
+        logger.debug('Inicia NewsExtractor.extract(%s, %s) %s',
                      self.url, self.lang, datetime.now())
         self.get_instance_query = {  # update query filter
             'url_id': raw_entry['id']
@@ -65,9 +65,18 @@ class NewsExtractor(BaseExtractor):
         self._raw_data['feed_url_used'] = self.url
 
         if not self._raw_data:
-            msg = u"Não foi possível recuperar o Press Release (url: %s, acronym: %s, lang: %s). A informação é vazía" % (self.url, self.acronym, self.lang)
+            msg = "Não foi possível recuperar o Press Release (url: %s, acronym: %s, lang: %s). A informação é vazía" % (self.url, self.acronym, self.lang)
             logger.error(msg)
             raise Exception(msg)
 
-        logger.debug(u'Fim NewsExtractor.extract(%s, %s) %s',
+        logger.debug('Fim NewsExtractor.extract(%s, %s) %s',
                      self.url, self.lang, datetime.now())
+
+    def get_identifier_model_instance(self):
+        # Follow the latest extracted version for an existing feed item.
+        existing = self.ids_model_class.objects(**self.get_identifier_query).order_by(
+            '-extract_execution_date', '-uuid'
+        ).first()
+        if existing is not None:
+            self.get_instance_query['uuid'] = existing.uuid
+        return existing

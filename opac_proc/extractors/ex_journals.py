@@ -40,7 +40,7 @@ class JournalExtractor(BaseExtractor):
         }
 
     def _extract_metrics(self):
-        logger.debug(u"iniciando: _extract_metrics")
+        logger.debug("iniciando: _extract_metrics")
         metrics_data = {
             'total_h5_index': 0,
             'total_h5_median': 0,
@@ -61,19 +61,19 @@ class JournalExtractor(BaseExtractor):
         """
         Conecta com a fonte (AM) e extrai todos os dados (coleção).
         """
-        logger.info(u'Inicia JournalExtractor.extract(%s) %s' % (
+        logger.info('Inicia JournalExtractor.extract(%s) %s' % (
             self.acronym, datetime.now()))
 
         journal = self.articlemeta.get_journal(collection=self.acronym, code=self.issn)
         self._raw_data = journal
 
         if not self._raw_data:
-            msg = u"Não foi possível recuperar o Periódico (issn: %s, acronym: %s). A informação é vazía" % (
+            msg = "Não foi possível recuperar o Periódico (issn: %s, acronym: %s). A informação é vazía" % (
                 self.issn, self.acronym)
             logger.error(msg)
             raise Exception(msg)
 
         # extração de métricas:
         self._raw_data['metrics'] = self._extract_metrics()
-        logger.info(u'Fim JournalExtractor.extract(%s) %s' % (
+        logger.info('Fim JournalExtractor.extract(%s) %s' % (
             self.acronym, datetime.now()))

@@ -28,5 +28,5 @@ def clear_setup_scheduler_jobs(queue_name):
     scheduler = get_scheduler(queue_name)
     for job in scheduler.get_jobs():
         if job.origin == queue_name:
-            print('removendo job %s do scheduler' % job.id)
+            print(('removendo job %s do scheduler' % job.id))
             scheduler.cancel(job)

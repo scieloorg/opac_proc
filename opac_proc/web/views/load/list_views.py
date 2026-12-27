@@ -31,32 +31,32 @@ class LoadCollectionListView(LoadBaseListView):
     page_title = "Load: Collection"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Acrônimo',
+            'field_label': 'Acrônimo',
             'field_name': 'loaded_data.acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'Nome',
+            'field_label': 'Nome',
             'field_name': 'loaded_data.name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -64,32 +64,32 @@ class LoadCollectionListView(LoadBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Acrônimo',
+            'field_label': 'Acrônimo',
             'field_name': 'loaded_data.acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'Nome',
+            'field_label': 'Nome',
             'field_name': 'loaded_data.name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -103,37 +103,37 @@ class LoadJournalListView(LoadBaseListView):
     page_title = "Load: Journals"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Acronym',
+            'field_label': 'Acronym',
             'field_name': 'loaded_data.acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'Print ISSN',
+            'field_label': 'Print ISSN',
             'field_name': 'loaded_data.print_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'SciELO ISSN',
+            'field_label': 'SciELO ISSN',
             'field_name': 'loaded_data.scielo_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -141,37 +141,37 @@ class LoadJournalListView(LoadBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Acronym',
+            'field_label': 'Acronym',
             'field_name': 'loaded_data__acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'Print ISSN',
+            'field_label': 'Print ISSN',
             'field_name': 'loaded_data__print_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'SciELO ISSN',
+            'field_label': 'SciELO ISSN',
             'field_name': 'loaded_data__scielo_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -185,47 +185,47 @@ class LoadIssueListView(LoadBaseListView):
     page_title = "Load: Issues"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'loaded_data.pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Year',
+            'field_label': 'Year',
             'field_name': 'loaded_data.year',
             'field_type': 'string'
         },
         {
-            'field_label': u'Volume',
+            'field_label': 'Volume',
             'field_name': 'loaded_data.volume',
             'field_type': 'string'
         },
         {
-            'field_label': u'Number',
+            'field_label': 'Number',
             'field_name': 'loaded_data.number',
             'field_type': 'string'
         },
         {
-            'field_label': u'Type',
+            'field_label': 'Type',
             'field_name': 'loaded_data.type',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -233,42 +233,42 @@ class LoadIssueListView(LoadBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'loaded_data__pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Volume',
+            'field_label': 'Volume',
             'field_name': 'loaded_data__volume',
             'field_type': 'string'
         },
         {
-            'field_label': u'Number',
+            'field_label': 'Number',
             'field_name': 'loaded_data__number',
             'field_type': 'string'
         },
         {
-            'field_label': u'Type',
+            'field_label': 'Type',
             'field_name': 'loaded_data__type',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -282,27 +282,27 @@ class LoadArticleListView(LoadBaseListView):
     page_title = "Load: Articles"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'loaded_data.pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -310,27 +310,27 @@ class LoadArticleListView(LoadBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'loaded_data__pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata__process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata__must_reprocess',
             'field_type': 'boolean'
         },
@@ -362,32 +362,32 @@ class LoadLogListView(LoadBaseListView):
     per_page = 50
     list_columns = [
         {
-            'field_label': u'Timestamp',
+            'field_label': 'Timestamp',
             'field_name': 'time',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Name',
+            'field_label': 'Name',
             'field_name': 'name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Function',
+            'field_label': 'Function',
             'field_name': 'funcName',
             'field_type': 'string'
         },
         {
-            'field_label': u'Message',
+            'field_label': 'Message',
             'field_name': 'message',
             'field_type': 'string'
         },
         {
-            'field_label': u'Line',
+            'field_label': 'Line',
             'field_name': 'lineno',
             'field_type': 'string'
         },
         {
-            'field_label': u'Level',
+            'field_label': 'Level',
             'field_name': 'levelname',
             'field_type': 'string'
         },
@@ -395,27 +395,27 @@ class LoadLogListView(LoadBaseListView):
 
     list_filters = [
         {
-            'field_label': u'Timestamp',
+            'field_label': 'Timestamp',
             'field_name': 'time',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Name',
+            'field_label': 'Name',
             'field_name': 'name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Function',
+            'field_label': 'Function',
             'field_name': 'funcName',
             'field_type': 'string'
         },
         {
-            'field_label': u'Message',
+            'field_label': 'Message',
             'field_name': 'message',
             'field_type': 'string'
         },
         {
-            'field_label': u'Level',
+            'field_label': 'Level',
             'field_name': 'levelname',
             'field_type': 'choices',
             'field_options': (

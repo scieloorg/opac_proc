@@ -90,12 +90,12 @@ def enqueue_ids_data_retriever(model_name='all'):
         logger.info('Enfilerando task: %s para o model: %s.' % (task_fn, model_))
         create_sync_event_record(
             'sync_ids', model_, 'enqueue_ids_data_retriever',
-            u'Inciando enfileramento para recuperar dados do IdModel model: %s' % model_name)
+            'Inciando enfileramento para recuperar dados do IdModel model: %s' % model_name)
         r_queues.enqueue('sync_ids', model_, task_fn, model_)
         logger.info('Fim: Enfilerando task: %s para o model: %s.' % (task_fn, model_))
         create_sync_event_record(
             'sync_ids', model_, 'enqueue_ids_data_retriever',
-            u'Fim do enfileramento para recuperar dados do IdModel model: %s' % model_name)
+            'Fim do enfileramento para recuperar dados do IdModel model: %s' % model_name)
 
 
 def serial_run_ids_data_retriever(model_name='all'):
@@ -106,9 +106,9 @@ def serial_run_ids_data_retriever(model_name='all'):
         models_list = [model_name]
 
     for model_ in models_list:
-        logger.info(u'Iniciando execução SERIAL para obter dados do IdModel, para o model: %s.' % (model_))
+        logger.info('Iniciando execução SERIAL para obter dados do IdModel, para o model: %s.' % (model_))
         task_call_data_retriver_by_model(model_, force_serial=True)
-        logger.info(u'Fim da execução SERIAL para obter dados do IdModel, para o model: %s.' % (model_))
+        logger.info('Fim da execução SERIAL para obter dados do IdModel, para o model: %s.' % (model_))
 
 
 def serial_retriever_article_ids(filepath):
@@ -141,4 +141,4 @@ def serial_retriever_article_ids(filepath):
                     art.processing_date = new_processing_date
                     art.save()
                 else:
-                    logger.info(u'artigo aid: %s sem mudança de data', code)
+                    logger.info('artigo aid: %s sem mudança de data', code)

@@ -405,7 +405,7 @@ def task_extract_all_press_releases():
     r_queues = RQueues()
     journal_acronyms = get_all_journals_acronyms()
     for j_acronym in journal_acronyms:
-        for lang, feed in config.RSS_PRESS_RELEASES_FEEDS_BY_CATEGORY.items():
+        for lang, feed in list(config.RSS_PRESS_RELEASES_FEEDS_BY_CATEGORY.items()):
             feed_url_by_lang = feed['url'].format(lang, j_acronym)
             r_queues.enqueue('extract', 'press_release',
                              task_extract_one_press_release,
@@ -486,7 +486,7 @@ def task_extract_all_news():
     model = 'news'
     r_queues = RQueues()
 
-    for lang, feed in config.RSS_NEWS_FEEDS.items():
+    for lang, feed in list(config.RSS_NEWS_FEEDS.items()):
         url = feed['url'].format(lang)
         r_queues.enqueue(
             stage, model,

@@ -20,39 +20,39 @@ class OpacBaseDetailView(DetailView):
 
 class OpacCollectionDetailView(OpacBaseDetailView):
     model_class = models.Collection
-    page_title = u'OPAC Collection Detail'
+    page_title = 'OPAC Collection Detail'
 
 
 class OpacJournalDetailView(OpacBaseDetailView):
     model_class = models.Journal
-    page_title = u'OPAC Journal Detail'
+    page_title = 'OPAC Journal Detail'
 
 
 class OpacIssueDetailView(OpacBaseDetailView):
     model_class = models.Issue
-    page_title = u'OPAC Issue Detail'
+    page_title = 'OPAC Issue Detail'
 
 
 class OpacArticleDetailView(OpacBaseDetailView):
     model_class = models.Article
-    page_title = u'OPAC Article Detail'
+    page_title = 'OPAC Article Detail'
 
 
 class OpacSponsorDetailView(OpacBaseDetailView):
     model_class = models.Sponsor
-    page_title = u'OPAC Sponsor Detail'
+    page_title = 'OPAC Sponsor Detail'
 
 
 class OpacPageDetailView(OpacBaseDetailView):
     model_class = models.Pages
-    page_title = u'OPAC Pages Detail'
+    page_title = 'OPAC Pages Detail'
 
 
 class OpacPressReleaseDetailView(OpacBaseDetailView):
     model_class = models.PressRelease
-    page_title = u'OPAC Press Release Detail'
+    page_title = 'OPAC Press Release Detail'
 
 
 class OpacNewsDetailView(OpacBaseDetailView):
     model_class = models.News
-    page_title = u'OPAC News Detail'
+    page_title = 'OPAC News Detail'

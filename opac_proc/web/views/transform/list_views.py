@@ -33,32 +33,32 @@ class TransformCollectionListView(TransformBaseListView):
     page_title = "Transform: Collection"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Acrônimo',
+            'field_label': 'Acrônimo',
             'field_name': 'acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'Nome',
+            'field_label': 'Nome',
             'field_name': 'name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -66,32 +66,32 @@ class TransformCollectionListView(TransformBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Acrônimo',
+            'field_label': 'Acrônimo',
             'field_name': 'acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'Nome',
+            'field_label': 'Nome',
             'field_name': 'name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -105,37 +105,37 @@ class TransformJournalListView(TransformBaseListView):
     page_title = "Transform: Journals"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Acronym',
+            'field_label': 'Acronym',
             'field_name': 'acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'P-ISSN',
+            'field_label': 'P-ISSN',
             'field_name': 'print_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'E-ISSN',
+            'field_label': 'E-ISSN',
             'field_name': 'eletronic_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -143,37 +143,37 @@ class TransformJournalListView(TransformBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Acronym',
+            'field_label': 'Acronym',
             'field_name': 'acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'P-ISSN',
+            'field_label': 'P-ISSN',
             'field_name': 'print_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'E-ISSN',
+            'field_label': 'E-ISSN',
             'field_name': 'eletronic_issn',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -187,42 +187,42 @@ class TransformIssueListView(TransformBaseListView):
     page_title = "Transform: Issues"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Label',
+            'field_label': 'Label',
             'field_name': 'label',
             'field_type': 'string'
         },
         {
-            'field_label': u'Type',
+            'field_label': 'Type',
             'field_name': 'type',
             'field_type': 'string'
         },
         {
-            'field_label': u'Suppl Text',
+            'field_label': 'Suppl Text',
             'field_name': 'suppl_text',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -230,37 +230,37 @@ class TransformIssueListView(TransformBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Label',
+            'field_label': 'Label',
             'field_name': 'label',
             'field_type': 'string'
         },
         {
-            'field_label': u'Type',
+            'field_label': 'Type',
             'field_name': 'type',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -274,32 +274,32 @@ class TransformArticleListView(TransformBaseListView):
     page_title = "Transform: Articles"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Versão (xml/html)',
+            'field_label': 'Versão (xml/html)',
             'field_name': 'data_model_version',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -307,32 +307,32 @@ class TransformArticleListView(TransformBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'pid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Versão (xml/html)',
+            'field_label': 'Versão (xml/html)',
             'field_name': 'data_model_version',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -376,42 +376,42 @@ class TransformPressReleaseListView(TransformBaseListView):
     page_title = "Transform: Press Releases"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Journal',
+            'field_label': 'Journal',
             'field_name': 'journal_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'URL',
+            'field_label': 'URL',
             'field_name': 'url',
             'field_type': 'string'
         },
         {
-            'field_label': u'Published',
+            'field_label': 'Published',
             'field_name': 'publication_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Language',
+            'field_label': 'Language',
             'field_name': 'language',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -419,42 +419,42 @@ class TransformPressReleaseListView(TransformBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Journal',
+            'field_label': 'Journal',
             'field_name': 'journal_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'URL',
+            'field_label': 'URL',
             'field_name': 'url',
             'field_type': 'string'
         },
         {
-            'field_label': u'Published',
+            'field_label': 'Published',
             'field_name': 'publication_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Language',
+            'field_label': 'Language',
             'field_name': 'language',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -468,32 +468,32 @@ class TransformNewsListView(TransformBaseListView):
     page_title = "Transform: News"
     list_columns = [
         {
-            'field_label': u'URL',
+            'field_label': 'URL',
             'field_name': 'url',
             'field_type': 'string'
         },
         {
-            'field_label': u'Published',
+            'field_label': 'Published',
             'field_name': 'publication_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Language',
+            'field_label': 'Language',
             'field_name': 'language',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -501,32 +501,32 @@ class TransformNewsListView(TransformBaseListView):
 
     list_filters = [
         {
-            'field_label': u'URL',
+            'field_label': 'URL',
             'field_name': 'url',
             'field_type': 'string'
         },
         {
-            'field_label': u'Published',
+            'field_label': 'Published',
             'field_name': 'publication_date',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Language',
+            'field_label': 'Language',
             'field_name': 'language',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -545,32 +545,32 @@ class TransformLogListView(TransformBaseListView):
     per_page = 50
     list_columns = [
         {
-            'field_label': u'Timestamp',
+            'field_label': 'Timestamp',
             'field_name': 'time',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Name',
+            'field_label': 'Name',
             'field_name': 'name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Function',
+            'field_label': 'Function',
             'field_name': 'funcName',
             'field_type': 'string'
         },
         {
-            'field_label': u'Message',
+            'field_label': 'Message',
             'field_name': 'message',
             'field_type': 'string'
         },
         {
-            'field_label': u'Line',
+            'field_label': 'Line',
             'field_name': 'lineno',
             'field_type': 'string'
         },
         {
-            'field_label': u'Level',
+            'field_label': 'Level',
             'field_name': 'levelname',
             'field_type': 'string'
         },
@@ -578,27 +578,27 @@ class TransformLogListView(TransformBaseListView):
 
     list_filters = [
         {
-            'field_label': u'Timestamp',
+            'field_label': 'Timestamp',
             'field_name': 'time',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Name',
+            'field_label': 'Name',
             'field_name': 'name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Function',
+            'field_label': 'Function',
             'field_name': 'funcName',
             'field_type': 'string'
         },
         {
-            'field_label': u'Message',
+            'field_label': 'Message',
             'field_name': 'message',
             'field_type': 'string'
         },
         {
-            'field_label': u'Level',
+            'field_label': 'Level',
             'field_name': 'levelname',
             'field_type': 'choices',
             'field_options': (

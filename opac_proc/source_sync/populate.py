@@ -55,16 +55,16 @@ class PopulateBase(object):
 
     def __init__(self):
         if self.model_name is None:
-            raise AttributeError(u'Falta definir atributo: model_name')
+            raise AttributeError('Falta definir atributo: model_name')
 
         if self.id_model_class is None:
-            raise AttributeError(u'Falta definir atributo: id_model_class')
+            raise AttributeError('Falta definir atributo: id_model_class')
 
         if self.ex_model_class is None:
-            raise AttributeError(u'Falta definir atributo: ex_model_class')
+            raise AttributeError('Falta definir atributo: ex_model_class')
 
         if self.tr_model_class is None:
-            raise AttributeError(u'Falta definir atributo: tr_model_class')
+            raise AttributeError('Falta definir atributo: tr_model_class')
 
         if self._db is None:
             self._db = get_db_connection()
@@ -80,13 +80,13 @@ class PopulateBase(object):
         - news:         {'collection_acronym': 'spa', 'url_id': 'http://123/?p=1'}
         - press_release:{'collection_acronym': 'spa', 'url_id': 'http://345/?p=2'}
         """
-        raise NotImplementedError(u'deve ser implementada na subclase')
+        raise NotImplementedError('deve ser implementada na subclase')
 
     def prepare_data_to_identifier_data(self, extract_model_instance):
         """
         metodo que retorna um dicionario pronto para salvar como modelo de identificador (idsmodels instance)
         """
-        raise NotImplementedError(u'deve ser implementada na subclase')
+        raise NotImplementedError('deve ser implementada na subclase')
 
     def _get_model_instance_by_uuid(self, model_class, uuid):
         """
@@ -101,10 +101,12 @@ class PopulateBase(object):
         elif obj_count == 1:
             return obj.first()
         else:
-            raise ValueError(u'%s objetos retornado. Esperava 1 docuemnto só.Modelo: %s UUID: %s' % (
+            raise ValueError('%s objetos retornado. Esperava 1 docuemnto só.Modelo: %s UUID: %s' % (
                 obj_count, self.model_name, uuid))
 
     def _get_tranform_execution_date_by_uuid(self, uuid):
+        if hasattr(self, '_execution_dates'):
+            return self._execution_dates[self.tr_model_class].get(uuid)
         tr_model_instance = self._get_model_instance_by_uuid(
             model_class=self.tr_model_class, uuid=uuid)
         # se houver modelo transformado (T): recuperamos o campo: T.metadata.process_finish_at
@@ -116,6 +118,8 @@ class PopulateBase(object):
         return transform_execution_date
 
     def _get_load_execution_date_by_uuid(self, uuid):
+        if hasattr(self, '_execution_dates'):
+            return self._execution_dates[self.lo_model_class].get(uuid)
         lo_model_instance = self._get_model_instance_by_uuid(
             model_class=self.lo_model_class, uuid=uuid)
         # se houver modelo carregado (L): recuperamos o campo: L.metadata.process_finish_at
@@ -126,31 +130,19 @@ class PopulateBase(object):
             load_execution_date = None
         return load_execution_date
 
-    def _get_or_create_id_model_instance(self, id_model_selector_filter_dict):
-        """
-        consulta o banco usando os filtros definidos em: `id_model_selector_filter_dict`
-        - caso existe um registro: retorna ele
-        - caso não existe: cria um novo registro com os valores definidos em: `id_model_selector_filter_dict`
-        """
-        obj = self.id_model_class.objects.filter(**id_model_selector_filter_dict)
-
-        if obj.count() == 0:
-            new_obj = self.id_model_class(**id_model_selector_filter_dict)
-            new_obj.save()
-            return new_obj
-        elif obj.count() == 1:
-            return obj.first()
-        else:
-            error_msg = u'Muitos documentos retornados (modelo: %s) com a query: %s' % (
-                self.model_name, id_model_selector_filter_dict)
-            raise Exception(error_msg)
-
-    def save_identifier_model(self, obj_filter_dict, new_data_dict):
+    def save_identifier_model(self, new_data_dict):
         """
         metodo que conecta com o banco e retorna uma instância do modelo extraido
         """
-        obj = self._get_or_create_id_model_instance(obj_filter_dict)
-        obj.modify(**new_data_dict)
+        # A feed URL can identify several historical records. UUID is the
+        # stable key shared by extract, transform, load and the public OPAC.
+        obj = self.id_model_class.objects(uuid=new_data_dict['uuid']).first()
+        if obj is None:
+            obj = self.id_model_class(**new_data_dict)
+        else:
+            for key, value in new_data_dict.items():
+                setattr(obj, key, value)
+        obj.save()
 
     def run_for_one_model_instance(self, ex_model_instance):
         """
@@ -158,8 +150,33 @@ class PopulateBase(object):
         Recebe uma instância do modelo: "ex_model_instance"
         """
         ex_data_dict = self.prepare_data_to_identifier_data(ex_model_instance)
-        id_models_filter = self.get_id_model_lookup_filters(ex_data_dict)
-        self.save_identifier_model(id_models_filter, ex_data_dict)
+        self.save_identifier_model(ex_data_dict)
+
+    def iter_identifier_data(self):
+        """Read only the fields needed for the rebuild, without N+1 queries."""
+        from mongoengine.connection import get_db
+
+        db = get_db()
+        projection = {'uuid': 1, 'metadata': 1, 'process_finish_at': 1}
+        self._execution_dates = {}
+        try:
+            for model in (self.tr_model_class, self.lo_model_class):
+                dates = {}
+                for row in db[model._get_collection_name()].find({}, projection):
+                    key = row['uuid']
+                    if key in dates:
+                        raise ValueError('UUID repetido em %s' % model._get_collection_name())
+                    dates[key] = (row.get('metadata') or row).get('process_finish_at')
+                self._execution_dates[model] = dates
+            projection.update(code=1, processing_date=1, url_id=1, published=1, acronym=1)
+            for row in db[self.ex_model_class._get_collection_name()].find({}, projection):
+                if not row.get('uuid'):
+                    raise ValueError('Extração sem UUID em %s' % self.model_name)
+                if self.model_name == 'collection' and row.get('acronym') != self.collection_acronym:
+                    raise ValueError('Acrônimo da coleção divergente')
+                yield self.prepare_data_to_identifier_data(self.ex_model_class._from_son(row))
+        finally:
+            del self._execution_dates
 
     def run_for_one_model_instance_by_uuid(self, ex_model_instance_uuid):
         """
@@ -407,7 +424,7 @@ def get_populator_class(model_name):
     elif model_name == 'press_release':
         populator_class = PopulatePressRelease()
     else:
-        raise RuntimeError(u'model_name inválido')
+        raise RuntimeError('model_name inválido')
     return populator_class
 
 
@@ -418,17 +435,17 @@ def main(model_name):
     if process_all:
         for model in MODEL_NAME_LIST:
             populator = get_populator_class(model)
-            logger.info(u"executando retrieve do modelo: %s" % model)
+            logger.info("executando retrieve do modelo: %s" % model)
             populator.run_serial_for_all()
-            logger.info(u"finalizada retrieve do modelo: %s" % model)
+            logger.info("finalizada retrieve do modelo: %s" % model)
     else:
         populator = get_populator_class(model_name)
-        logger.info(u"executando retrieve do modelo: %s" % model_name)
+        logger.info("executando retrieve do modelo: %s" % model_name)
         populator.run_serial_for_all()
-        logger.info(u"finalizada retrieve do modelo: %s" % model_name)
+        logger.info("finalizada retrieve do modelo: %s" % model_name)
 
 
 if __name__ == '__main__':
     if len(sys.argv) < 2:
-        print "erro: falta indicar o modulo"
+        print("erro: falta indicar o modulo")
     main(sys.argv[1])

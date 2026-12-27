@@ -1,7 +1,7 @@
 # coding: utf-8
 import sys
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 import logging
 import logging.config
 
@@ -11,7 +11,6 @@ PROJECT_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
 sys.path.append(PROJECT_PATH)
 
 from opac_proc.extractors.source_clients.amapi_wrapper import custom_amapi_client
-from opac_proc.extractors.source_clients.am_db.api_db_adapter import AMDBAPI
 from opac_proc.datastore.models import ExtractCollection, ExtractJournal
 from opac_proc.datastore.mongodb_connector import get_db_connection
 from opac_proc.datastore import identifiers_models as idmodels
@@ -35,14 +34,13 @@ class BaseIdDataRetriever(object):
     api_client = None
     model_name = None
     idmodel_class = None
-    am_db_api = None
 
     def __init__(self):
         if self.model_name is None:
-            raise AttributeError(u'Falta definir atributo: model_name')
+            raise AttributeError('Falta definir atributo: model_name')
 
         if self.idmodel_class is None:
-            raise AttributeError(u'Falta definir atributo: idmodel_class')
+            raise AttributeError('Falta definir atributo: idmodel_class')
 
         if self._db is None:
             self._db = get_db_connection()
@@ -52,8 +50,6 @@ class BaseIdDataRetriever(object):
                 config.ARTICLE_META_THRIFT_DOMAIN,
                 config.ARTICLE_META_THRIFT_PORT,
                 config.ARTICLE_META_THRIFT_TIMEOUT)
-        if self.am_db_api is None:
-            self.am_db_api = AMDBAPI()
 
         super(BaseIdDataRetriever, self).__init__()
 
@@ -61,7 +57,7 @@ class BaseIdDataRetriever(object):
         """
         metodo que conecta com a fonte (API) e retorna um iterável com os dados
         """
-        raise NotImplementedError(u'deve ser implementada na subclase')
+        raise NotImplementedError('deve ser implementada na subclase')
 
     def _get_or_create_model_instance(self, model_selector_filter_dict):
         """
@@ -79,7 +75,7 @@ class BaseIdDataRetriever(object):
         elif obj.count() == 1:
             return obj.first()
         else:
-            error_msg = u'Muitos documentos retornados (modelo: %s) com a query: %s' % (
+            error_msg = 'Muitos documentos retornados (modelo: %s) com a query: %s' % (
                 self.model_name, model_selector_filter_dict)
             raise Exception(error_msg)
 
@@ -96,14 +92,14 @@ class BaseIdDataRetriever(object):
         metodo que retorna booleano aonde indica se a data mudou ou não,
         comparando raw_data com o armazenado no banco
         """
-        raise NotImplementedError(u'deve ser implementada na subclase')
+        raise NotImplementedError('deve ser implementada na subclase')
 
     def process_one_identifier(self, identifier_data):
         """
         Método que tem que ser implementado em cada subclasse
         para processar um identifier só.
         """
-        raise NotImplementedError(u'deve ser implementada na subclase')
+        raise NotImplementedError('deve ser implementada na subclase')
 
     def run_for_one_id(self, identifier):
         """
@@ -143,15 +139,10 @@ class CollectionIdDataRetriever(BaseIdDataRetriever):
         """
         Obtemos os dados do modelo fornecidos pela API da fonte
         """
-        collection_ids = self.am_db_api.get_collections_identifiers()
-        for col in collection_ids:
+        for col in self.api_client.get_collections_identifiers():
             if col['code'] == self.collection_acronym:
-                _raw_data = col
-                break
-        if _raw_data:
-            return [col, ]
-        else:
-            raise Exception(u'Coleção com acronym: %s não foi encontrada' % self.collection_acronym)
+                return [col]
+        raise ValueError('Coleção com acronym: %s não foi encontrada' % self.collection_acronym)
 
     def get_extract_model_instance(self):
         """
@@ -166,7 +157,7 @@ class CollectionIdDataRetriever(BaseIdDataRetriever):
             return ex_collections.first()
         else:
             raise Exception(
-                u'%s registros recuperados ExtractCollection filtando pelo code: %s. Esperado só um registro.' % (
+                '%s registros recuperados ExtractCollection filtando pelo code: %s. Esperado só um registro.' % (
                     ex_collections_count, self.collection_acronym)
             )
 
@@ -239,9 +230,9 @@ class CollectionIdDataRetriever(BaseIdDataRetriever):
             if self.data_has_changed(_raw_data):
                 self.process_one_identifier(_raw_data)
             else:
-                logger.info(u'Não detectamos mudanças nos dados. Não precisa atualizar')
+                logger.info('Não detectamos mudanças nos dados. Não precisa atualizar')
         else:
-            raise Exception(u'Coleção com acronym: %s não foi encontrada' % self.collection_acronym)
+            raise Exception('Coleção com acronym: %s não foi encontrada' % self.collection_acronym)
 
 
 # --------------------------------------------------- #
@@ -258,8 +249,7 @@ class JournalIdDataRetriever(BaseIdDataRetriever):
         """
         Obtemos os dados do modelo fornecidos pela API da fonte
         """
-        journals_ids = self.am_db_api.get_journals_identifiers()
-        return journals_ids
+        return self.api_client.get_journals_identifiers(collection=self.collection_acronym)
 
     def get_identifier_data(self, identifier):
         return {
@@ -299,8 +289,7 @@ class IssueIdDataRetriever(BaseIdDataRetriever):
         """
         Obtemos os dados do modelo fornecidos pela API da fonte
         """
-        issues_ids = self.am_db_api.get_issues_identifiers()
-        return issues_ids
+        return self.api_client.get_issues_identifiers(collection=self.collection_acronym)
 
     def get_identifier_data(self, identifier):
         code = identifier['code']
@@ -346,8 +335,9 @@ class ArticleIdDataRetriever(BaseIdDataRetriever):
         """
         Obtemos os dados do modelo fornecidos pela API da fonte
         """
-        articles_ids = self.am_db_api.get_articles_identifiers()
-        return articles_ids
+        since = datetime.now() - timedelta(days=config.DEFAULT_DIFF_SPAN)
+        return self.api_client.get_articles_identifiers(
+            collection=self.collection_acronym, from_date=since.strftime('%Y-%m-%d'))
 
     def get_identifier_data(self, identifier):
         code = identifier['code']
@@ -391,10 +381,19 @@ class NewsIdDataRetriever(BaseIdDataRetriever):
     model_name = 'news'
     idmodel_class = idmodels.NewsIdModel
 
+    def _get_or_create_model_instance(self, model_selector_filter_dict):
+        # Match the version used by NewsExtractor when a feed URL is reused.
+        existing = self.idmodel_class.objects(**model_selector_filter_dict).order_by(
+            '-extract_execution_date', '-uuid'
+        ).first()
+        if existing is not None:
+            return existing
+        return super()._get_or_create_model_instance(model_selector_filter_dict)
+
     def get_feed_entries(self, feed_url):
         feed = feedparser.parse(feed_url)
         if feed.bozo == 1:
-            bozo_exception_msg = feed.bozo_exception.getMessage()
+            bozo_exception_msg = str(feed.bozo_exception)
             msg = 'Não é possível parsear o feed (%s). Bozo exception message: %s' % (
                 self.url, bozo_exception_msg)
             raise Exception(msg)
@@ -412,8 +411,8 @@ class NewsIdDataRetriever(BaseIdDataRetriever):
         Obtemos os dados do modelo fornecidos pela feed de noticias, nos 3 idiomas
         """
         _identifiers = []
-        for lang, feed in config.RSS_NEWS_FEEDS.items():
-            logger.debug(u"consultando press release (lang: %s), feed: %s" % (lang, feed))
+        for lang, feed in list(config.RSS_NEWS_FEEDS.items()):
+            logger.debug("consultando press release (lang: %s), feed: %s" % (lang, feed))
             feed_url_by_lang = feed['url'].format(lang)  # ex: http://blog.scielo.org/en/feed/
             feed_entries_list = self.get_feed_entries(feed_url_by_lang)
             for raw_feed_entry in feed_entries_list:
@@ -454,8 +453,8 @@ class PressReleaseDataRetriever(BaseIdDataRetriever):
     def get_feed_entries(self, feed_url):
         feed = feedparser.parse(feed_url)
         if feed.bozo == 1:
-            bozo_exception_msg = feed.bozo_exception.getMessage()
-            msg = u'Não é possível parsear o feed (%s). Bozo exception message: %s' % (
+            bozo_exception_msg = str(feed.bozo_exception)
+            msg = 'Não é possível parsear o feed (%s). Bozo exception message: %s' % (
                 self.url, bozo_exception_msg)
             raise Exception(msg)
         else:
@@ -474,7 +473,7 @@ class PressReleaseDataRetriever(BaseIdDataRetriever):
         """
         _identifiers = []
         for journal_acronym in self.get_journals_acronym():
-            for lang, feed in config.RSS_PRESS_RELEASES_FEEDS_BY_CATEGORY.items():
+            for lang, feed in list(config.RSS_PRESS_RELEASES_FEEDS_BY_CATEGORY.items()):
                 feed_url_by_lang = feed['url'].format(lang, journal_acronym)
                 feed_entries_list = self.get_feed_entries(feed_url_by_lang)
                 for raw_feed_entry in feed_entries_list:

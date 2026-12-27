@@ -31,32 +31,32 @@ class ExtractCollectionListView(ExtractBaseListView):
     page_title = "Extract: Collection"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'Acrônimo',
+            'field_label': 'Acrônimo',
             'field_name': 'acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'Nome',
+            'field_label': 'Nome',
             'field_name': 'name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -64,32 +64,32 @@ class ExtractCollectionListView(ExtractBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'Acrônimo',
+            'field_label': 'Acrônimo',
             'field_name': 'acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'Nome',
+            'field_label': 'Nome',
             'field_name': 'name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update',
+            'field_label': 'Last update',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -103,27 +103,27 @@ class ExtractJournalListView(ExtractBaseListView):
     page_title = "Extract: Journals"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'ISSN',
+            'field_label': 'ISSN',
             'field_name': 'code',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update:',
+            'field_label': 'Last update:',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -131,27 +131,27 @@ class ExtractJournalListView(ExtractBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'ISSN',
+            'field_label': 'ISSN',
             'field_name': 'code',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update:',
+            'field_label': 'Last update:',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Must reprocess?',
+            'field_label': 'Must reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -165,54 +165,54 @@ class ExtractIssueListView(ExtractBaseListView):
     page_title = "Extract: Issues"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'code',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update:',
+            'field_label': 'Last update:',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
     ]
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'code',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update:',
+            'field_label': 'Last update:',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -226,27 +226,27 @@ class ExtractArticleListView(ExtractBaseListView):
     page_title = "Extract: Articles"
     list_columns = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'string'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'code',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update:',
+            'field_label': 'Last update:',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -254,27 +254,27 @@ class ExtractArticleListView(ExtractBaseListView):
 
     list_filters = [
         {
-            'field_label': u'UUID',
+            'field_label': 'UUID',
             'field_name': 'uuid',
             'field_type': 'uuid'
         },
         {
-            'field_label': u'PID',
+            'field_label': 'PID',
             'field_name': 'code',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update:',
+            'field_label': 'Last update:',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -288,37 +288,37 @@ class ExtractPressReleaseListView(ExtractBaseListView):
     page_title = "Extract: Press Releases"
     list_columns = [
         {
-            'field_label': u'Journal',
+            'field_label': 'Journal',
             'field_name': 'journal_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'URL',
+            'field_label': 'URL',
             'field_name': 'url_id',
             'field_type': 'string'
         },
         {
-            'field_label': u'Published',
+            'field_label': 'Published',
             'field_name': 'published',
             'field_type': 'string'
         },
         {
-            'field_label': u'Language',
+            'field_label': 'Language',
             'field_name': 'feed_lang',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update:',
+            'field_label': 'Last update:',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -326,37 +326,37 @@ class ExtractPressReleaseListView(ExtractBaseListView):
 
     list_filters = [
         {
-            'field_label': u'Journal',
+            'field_label': 'Journal',
             'field_name': 'journal_acronym',
             'field_type': 'string'
         },
         {
-            'field_label': u'URL',
+            'field_label': 'URL',
             'field_name': 'url_id',
             'field_type': 'string'
         },
         {
-            'field_label': u'Published',
+            'field_label': 'Published',
             'field_name': 'published',
             'field_type': 'string'
         },
         {
-            'field_label': u'Language',
+            'field_label': 'Language',
             'field_name': 'feed_lang',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update:',
+            'field_label': 'Last update:',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -370,32 +370,32 @@ class ExtractNewsListView(ExtractBaseListView):
     page_title = "Extract: News"
     list_columns = [
         {
-            'field_label': u'URL',
+            'field_label': 'URL',
             'field_name': 'url_id',
             'field_type': 'string'
         },
         {
-            'field_label': u'Published',
+            'field_label': 'Published',
             'field_name': 'published',
             'field_type': 'string'
         },
         {
-            'field_label': u'Language',
+            'field_label': 'Language',
             'field_name': 'feed_lang',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update:',
+            'field_label': 'Last update:',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -403,32 +403,32 @@ class ExtractNewsListView(ExtractBaseListView):
 
     list_filters = [
         {
-            'field_label': u'URL',
+            'field_label': 'URL',
             'field_name': 'url_id',
             'field_type': 'string'
         },
         {
-            'field_label': u'Published',
+            'field_label': 'Published',
             'field_name': 'published',
             'field_type': 'string'
         },
         {
-            'field_label': u'Language',
+            'field_label': 'Language',
             'field_name': 'feed_lang',
             'field_type': 'string'
         },
         {
-            'field_label': u'Last update:',
+            'field_label': 'Last update:',
             'field_name': 'metadata.updated_at',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Process completed?',
+            'field_label': 'Process completed?',
             'field_name': 'metadata.process_completed',
             'field_type': 'boolean'
         },
         {
-            'field_label': u'Reprocess?',
+            'field_label': 'Reprocess?',
             'field_name': 'metadata.must_reprocess',
             'field_type': 'boolean'
         },
@@ -446,32 +446,32 @@ class ExtractLogListView(ExtractBaseListView):
     per_page = 50
     list_columns = [
         {
-            'field_label': u'Timestamp',
+            'field_label': 'Timestamp',
             'field_name': 'time',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Name',
+            'field_label': 'Name',
             'field_name': 'name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Function',
+            'field_label': 'Function',
             'field_name': 'funcName',
             'field_type': 'string'
         },
         {
-            'field_label': u'Message',
+            'field_label': 'Message',
             'field_name': 'message',
             'field_type': 'string'
         },
         {
-            'field_label': u'Line',
+            'field_label': 'Line',
             'field_name': 'lineno',
             'field_type': 'string'
         },
         {
-            'field_label': u'Level',
+            'field_label': 'Level',
             'field_name': 'levelname',
             'field_type': 'string'
         },
@@ -479,27 +479,27 @@ class ExtractLogListView(ExtractBaseListView):
 
     list_filters = [
         {
-            'field_label': u'Timestamp',
+            'field_label': 'Timestamp',
             'field_name': 'time',
             'field_type': 'date_time'
         },
         {
-            'field_label': u'Name',
+            'field_label': 'Name',
             'field_name': 'name',
             'field_type': 'string'
         },
         {
-            'field_label': u'Function',
+            'field_label': 'Function',
             'field_name': 'funcName',
             'field_type': 'string'
         },
         {
-            'field_label': u'Message',
+            'field_label': 'Message',
             'field_name': 'message',
             'field_type': 'string'
         },
         {
-            'field_label': u'Level',
+            'field_label': 'Level',
             'field_name': 'levelname',
             'field_type': 'choices',
             'field_options': (
